@@ -716,6 +716,24 @@ touch-action: none;
 .mm-cur[data-who="you"] svg{color:#f0561a}
 .mm-cur[data-who="you"] span.n{left:30px;background:#f0561a;color:#000}
 </style>
+<style>
+/* === GOO-STRIP: красная плашка внизу страницы ===
+   Фразы плавятся одна в другую: обе размываются в противоположные
+   стороны, а жёсткий порог альфы (#gooMelt) склеивает размытие в
+   одну «жидкую» форму. Порог включён только на время плавления. */
+.goo-strip{
+  position:fixed;left:0;bottom:0;width:100%;height:52px;
+  background:#f5322b;overflow:hidden;cursor:pointer;z-index:50;
+  user-select:none;-webkit-user-select:none;
+}
+.goo-strip.melting{filter:url(#gooMelt)}
+.goo-w{
+  position:absolute;inset:0;display:grid;place-items:center;
+  white-space:nowrap;will-change:filter,opacity;
+  color:#fff;font-family:'ONY One',sans-serif;font-weight:500;
+  font-size:26px;line-height:1;letter-spacing:.02em;text-transform:uppercase;
+}
+</style>
 </head>
 <body>
 <div class="hero-container">
@@ -957,6 +975,15 @@ touch-action: none;
     </div>
     <p class="experience-offer-hint">Потяните ползунок вправо или влево</p>
   </div>
+</div>
+
+<!-- === GOO-STRIP: красная плашка внизу страницы, фразы плавятся одна в другую === -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="gooMelt"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter>
+</svg>
+<div class="goo-strip" id="gooStrip" role="status" aria-label="IT'S A MATCH?">
+  <span class="goo-w" id="gooA" aria-hidden="true"></span>
+  <span class="goo-w" id="gooB" aria-hidden="true"></span>
 </div>
 
 
@@ -3590,6 +3617,67 @@ switchTab('websites');
     container.addEventListener('pointerenter', rainEnter);
     container.addEventListener('pointerleave', rainLeave);
   }
+})();
+</script>
+
+<!-- === GOO-STRIP: фразы меняются по кругу с эффектом плавления === -->
+<script>
+(function () {
+  var box = document.getElementById('gooStrip');
+  var A = document.getElementById('gooA');
+  var B = document.getElementById('gooB');
+  if (!box || !A || !B) return;
+
+  // === ФРАЗЫ: редактируй этот список, они идут по кругу ===
+  var WORDS = ["IT'S A MATCH?", "ДАВАЙТЕ ОБСУДИМ", "НАПИШИТЕ МНЕ"];
+  var MELT = 1.05;   // секунд на плавление
+  var HOLD = 1.8;    // секунд показа фразы
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var cur = 0, nxt = 0, t = 0, melting = false, hold = HOLD, last = 0;
+  A.textContent = WORDS[0];
+
+  function go(i) {
+    if (melting || i === cur) return;
+    nxt = i; t = 0; melting = true;
+    A.textContent = WORDS[cur];
+    B.textContent = WORDS[nxt];
+    if (!reduce) box.classList.add('melting');
+    box.setAttribute('aria-label', WORDS[nxt]);
+  }
+  box.addEventListener('click', function () { go((cur + 1) % WORDS.length); });
+
+  // Размытие стремится к нулю по мере «прибытия» слова, альфа поднимается рано
+  function look(el, f) {
+    el.style.filter = f >= 1 ? 'none' : 'blur(' + Math.min(8 / f - 8, 100).toFixed(2) + 'px)';
+    el.style.opacity = Math.pow(f, 0.4).toFixed(3);
+  }
+  function ease(x) { return x * x * (3 - 2 * x); }
+
+  function frame(now) {
+    var dt = last ? Math.min((now - last) / 1000, 1 / 30) : 0;
+    last = now;
+    if (melting) {
+      t += dt / MELT;
+      if (t >= 1) {
+        cur = nxt; melting = false; hold = HOLD;
+        A.textContent = WORDS[cur]; B.textContent = '';
+        box.classList.remove('melting');
+      }
+    } else if ((hold -= dt) <= 0) {
+      go((cur + 1) % WORDS.length);
+    }
+    if (melting) {
+      var f = ease(Math.max(0, Math.min(1, t)));
+      look(A, 1 - f);
+      look(B, f);
+    } else {
+      look(A, 1);
+      B.style.opacity = 0;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 
