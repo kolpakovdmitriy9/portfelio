@@ -798,6 +798,53 @@ touch-action: none;
 }
 .quiz-close:hover{background:rgba(255,255,255,.12)}
 
+/* --- первый вопрос: роли + имя --- */
+.quiz-roles{display:none;flex-direction:column;gap:14px;flex:1;min-height:0;overflow-y:auto;margin:0 -4px;padding:4px}
+.quiz-roles.on{display:flex}
+.quiz-roles-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz-role{
+  position:relative;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;padding:14px 14px 12px;
+  background:rgba(255,255,255,.06);color:#fff;cursor:pointer;text-align:left;
+  font:400 15px/1.3 'ONY One',sans-serif;transition:border-color .2s ease,background .2s ease,transform .15s ease;
+  touch-action:manipulation;
+}
+.quiz-role:hover{background:rgba(255,255,255,.12)}
+.quiz-role:active{transform:scale(.98)}
+.quiz-role.on{border-color:#fff;background:rgba(255,255,255,.92);color:#1a0505}
+.quiz-role b{display:block;font-weight:400;font-size:16px;margin-bottom:4px}
+.quiz-role span{display:block;opacity:.7;font-size:13px;line-height:1.35}
+.quiz-role.on span{opacity:.75}
+.quiz-name{
+  width:100%;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;
+  background:rgba(0,0,0,.18);color:#fff;padding:14px 20px;outline:0;
+  font:400 16px/1.2 'ONY One',sans-serif;transition:border-color .2s ease;
+}
+.quiz-name::placeholder{color:rgba(255,255,255,.45)}
+.quiz-name:focus{border-color:#fff}
+.quiz-next{
+  align-self:center;margin-top:16px;display:inline-flex;align-items:center;gap:10px;
+  border:none;border-radius:999px;background:#fff;color:#1a0505;padding:14px 28px;cursor:pointer;
+  font:400 17px/1 'ONY One',sans-serif;transition:opacity .2s ease,transform .15s ease;touch-action:manipulation;flex:none;
+}
+.quiz-next svg{width:18px;height:18px}
+.quiz-next:hover{transform:scale(1.04)}
+.quiz-next:disabled{opacity:.35;cursor:default;transform:none}
+/* колесо скрыто на первом вопросе */
+.quiz-wheel.off{display:none}
+
+/* --- финальный экран --- */
+.quiz-match{display:flex;align-items:baseline;gap:10px;margin:auto 0 0}
+.quiz-match-pct{font-family:'ONY Track Moscow',sans-serif;font-size:clamp(72px,18vw,120px);line-height:1;color:#fff}
+.quiz-match-lbl{font:400 16px/1 'ONY One',sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:.6}
+.quiz-contact{display:flex;flex-direction:column;gap:12px;margin:0 0 26px}
+.quiz-send{
+  border:none;border-radius:999px;background:#fff;color:#1a0505;padding:16px 28px;cursor:pointer;
+  font:400 18px/1 'ONY One',sans-serif;transition:transform .15s ease;touch-action:manipulation;
+}
+.quiz-send:hover{transform:scale(1.03)}
+.quiz-sent{font:400 15px/1.5 'ONY One',sans-serif;color:rgba(255,255,255,.85);margin:0 0 26px}
+.quiz-sent a{color:#fff}
+
 /* --- финальный экран --- */
 .quiz-done-title{font-family:'ONY Track Moscow',sans-serif;font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.05;margin:auto 0 0;color:#1a0505}
 .quiz-done-sub{font-family:'ONY One',sans-serif;font-size:17px;color:rgba(255,255,255,.85);margin:18px 0 26px}
@@ -1071,7 +1118,7 @@ touch-action: none;
   <div class="quiz-screen active" id="quizIntro">
     <div class="quiz-logo-box" aria-hidden="true"></div>
     <h3 class="quiz-title">Расскажите,<br>что не так</h3>
-    <p class="quiz-sub">Три вопроса — и я предложу, как это исправить. Без регистрации и созвонов.</p>
+    <p class="quiz-sub">Семь вопросов — и узнаем, насколько мы совместимы. Без регистрации и созвонов.</p>
     <button class="quiz-arrow" id="quizStart" aria-label="Начать">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
@@ -1079,23 +1126,37 @@ touch-action: none;
   <!-- экран вопроса -->
   <div class="quiz-screen" id="quizQuiz">
     <div class="quiz-head">
-      <span class="quiz-count" id="quizCount">Вопрос 1 из 3</span>
+      <span class="quiz-count" id="quizCount">Вопрос 1 из 7</span>
       <span class="quiz-pct" id="quizPct">0%</span>
     </div>
     <h3 class="quiz-q" id="quizQ"></h3>
+    <!-- колесо вариантов (вопросы 2–7) -->
     <div class="quiz-wheel" id="quizWheel">
       <div class="quiz-wheel-list" id="quizList"></div>
     </div>
+    <!-- первый вопрос: карточки ролей + поле «Имя и компания» -->
+    <div class="quiz-roles" id="quizRoles">
+      <div class="quiz-roles-grid" id="quizRolesGrid"></div>
+      <input class="quiz-name" id="quizName" type="text" placeholder="Имя и компания — Аня, HR в Сбер" autocomplete="off">
+    </div>
+    <button class="quiz-next" id="quizNext" disabled>Дальше
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
     <button class="quiz-close" id="quizClose" aria-label="Закрыть">&times;</button>
   </div>
-  <!-- финальный экран -->
+  <!-- финальный экран: процент мэтча + контакт -->
   <div class="quiz-screen" id="quizDone">
-    <h3 class="quiz-done-title">IT&rsquo;S A<br>MATCH?</h3>
-    <p class="quiz-done-sub">Спасибо за ответы — загляните в Telegram, обсудим детали.</p>
-    <a class="quiz-telegram" href="https://t.me/kooodiii" target="_blank" rel="noopener">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.6L18.2 7c.4-.3-.1-.5-.6-.2L7.1 13.2l-4.4-1.4c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.2 1.2z"/></svg>
-      Написать в Telegram
-    </a>
+    <div class="quiz-match" id="quizMatch">
+      <span class="quiz-match-pct" id="quizMatchPct">0%</span>
+      <span class="quiz-match-lbl">match</span>
+    </div>
+    <h3 class="quiz-done-title" id="quizDoneTitle">Кажется, мы сработаемся<br>без валерьянки</h3>
+    <p class="quiz-done-sub">Куда скинуть резюме или где продолжим диалог?</p>
+    <form class="quiz-contact" id="quizContact">
+      <input class="quiz-name" id="quizContactInput" type="text" placeholder="Telegram @username или почта" autocomplete="off" required>
+      <button class="quiz-send" type="submit">Отправить мэтч</button>
+    </form>
+    <p class="quiz-sent" id="quizSent" hidden>Мэтч отправлен — скоро напишу сам. А пока можно заглянуть в <a href="https://t.me/kooodiii" target="_blank" rel="noopener">Telegram</a>.</p>
   </div>
 </aside>
 
@@ -3796,23 +3857,73 @@ switchTab('websites');
   requestAnimationFrame(frame);
 })();
 
-// === QUIZ-PANEL: логика панели и колеса вариантов ===
-// Вопросы и варианты — редактируй список QUESTIONS.
+// === QUIZ-PANEL: логика панели, ролей, колеса и результата ===
+// Вопросы и варианты — редактируй списки ROLES и QUESTIONS.
+// У каждого варианта есть score 0..100 — он уходит в процент мэтча.
 (function () {
+  var ROLES = [
+    { t: 'HR / рекрутер', d: 'ищу топа в команду', score: 80 },
+    { t: 'Дизайн-лид / арт-директор', d: 'присматриваю коллегу', score: 95 },
+    { t: 'Фаундер / продакт', d: 'нужно спасать или запускать продукт', score: 100 },
+    { t: 'Просто зашёл посмотреть', d: 'уважаемо, но без оффера', score: 40 }
+  ];
   var QUESTIONS = [
     {
-      q: 'Где вы сейчас?',
-      options: ['Стратегия не работает', 'Много продуктов', 'Бренд устарел', 'Бренд не считывается', 'Сайт не конвертит', 'Не хватает данных', 'Коммуникация не консистентна']
+      q: 'Что за зверь у вас за проект и что предстоит делать?',
+      options: [
+        { t: 'Продукт (веб / мобилка)', d: 'пилим фичи, растим метрики и дизайн-систему', score: 100 },
+        { t: 'Сложный B2B / CRM / ERP', d: 'много логики и таблиц, надо навести красоту', score: 95 },
+        { t: 'Агентство / студия', d: 'разные клиенты, драйв и дедлайн «вчера»', score: 90 },
+        { t: 'Стартап с нуля', d: 'идей вагон, дизайна нет — собираем MVP', score: 100 }
+      ]
     },
     {
-      q: 'Что хотите получить в первую очередь?',
-      options: ['Понятную стратегию', 'Сильный бренд', 'Сайт, который продаёт', 'Рост конверсии', 'Порядок в продуктах']
+      q: 'Как у вас обычно ставится задача дизайнеру?',
+      options: [
+        { t: '«Вот проблема и цель бизнеса — придумай, как решить»', score: 100 },
+        { t: '«Есть ТЗ и пара референсов, сделай красиво и удобно»', score: 85 },
+        { t: '«Нарисуй точно как на скриншоте, только шрифт побольше»', score: 25 },
+        { t: '«Сделай 5 вариантов к вечеру, потыкаем пальцем»', score: 15 }
+      ]
     },
     {
-      q: 'Когда планируете начать?',
-      options: ['Уже вчера', 'В ближайший месяц', 'В этом квартале', 'Пока присматриваюсь']
+      q: 'Как обстоят дела с дизайн-системой и порядком в Figma?',
+      options: [
+        { t: 'Живая дизайн-система, токены, автолейауты — всё по красоте', score: 100 },
+        { t: 'В процессе сборки: бардак есть, но чиним и выделяем время', score: 85 },
+        { t: '47 оттенков серого и «Frame 12492 copy 3»', score: 40 },
+        { t: 'Какая система? Рисуем каждый экран с нуля на вдохновении', score: 10 }
+      ]
+    },
+    {
+      q: 'Как у вас принимают дизайн и дают обратную связь?',
+      options: [
+        { t: 'Аргументированно: UX-логика, данные, тесты, здравый смысл', score: 100 },
+        { t: 'Спокойно обсуждаем с продактом и разработкой, ищем компромисс', score: 90 },
+        { t: 'Топ-менеджер раз в месяц: «Не цепляет, поиграйте со шрифтами»', score: 30 },
+        { t: 'Правки в 23:45 в пятницу, «срочно в прод»', score: 5 }
+      ]
+    },
+    {
+      q: 'Где и как работаем?',
+      options: [
+        { t: 'Полная удалёнка: главное результат, без микроменеджмента', score: 100 },
+        { t: 'Гибрид: пару дней в офисе для души, остальное из дома', score: 90 },
+        { t: 'Офис 5/2 с трекером времени и отчётом раз в два часа', score: 20 },
+        { t: 'Главное — пересекаться по таймзоне МСК, хоть с дачи', score: 95 }
+      ]
+    },
+    {
+      q: 'Насколько глубоко дизайнер участвует в жизни продукта?',
+      options: [
+        { t: 'От идеи и аналитики до ревью вёрстки с разработкой', score: 100 },
+        { t: 'Макеты и кликабельные прототипы, дальше — в разработку', score: 80 },
+        { t: 'Только «крашу кнопки» по готовым вайрфреймам', score: 35 },
+        { t: 'Швец, жнец и на фронтенде чуть-чуть попишет', score: 70 }
+      ]
     }
   ];
+  var TOTAL = QUESTIONS.length + 1; // +1 — вопрос с ролями
 
   var panel = document.getElementById('quizPanel');
   var overlay = document.getElementById('quizOverlay');
@@ -3828,15 +3939,24 @@ switchTab('websites');
   var qEl = document.getElementById('quizQ');
   var countEl = document.getElementById('quizCount');
   var pctEl = document.getElementById('quizPct');
+  var rolesBox = document.getElementById('quizRoles');
+  var rolesGrid = document.getElementById('quizRolesGrid');
+  var nameInput = document.getElementById('quizName');
+  var nextBtn = document.getElementById('quizNext');
+  var contactForm = document.getElementById('quizContact');
+  var contactInput = document.getElementById('quizContactInput');
+  var sentEl = document.getElementById('quizSent');
 
-  var qi = 0;                 // номер текущего вопроса
-  var itemH = 64;             // высота строки (должна совпадать с CSS)
-  var active = 0;             // активный вариант (первый по умолчанию)
+  var qi = 0;                 // 0 — экран ролей, 1..QUESTIONS.length — колесо
+  var itemH = 64;
+  var active = 0;
   var items = [];
-  var offset = 0;             // текущий сдвиг колеса, px
-  var target = 0;             // куда доворачиваем
+  var offset = 0;
+  var target = 0;
   var raf = null;
-  var answered = 0;
+  var role = -1;              // выбранная роль
+  var picked = [];            // индексы выбранных вариантов по каждому шагу
+  var who = '';               // имя и компания
 
   function showScreen(name) {
     Object.keys(screens).forEach(function (k) { screens[k].classList.toggle('active', k === name); });
@@ -3847,7 +3967,9 @@ switchTab('websites');
     overlay.classList.add('open');
     panel.setAttribute('aria-hidden', 'false');
     showScreen('intro');
-    qi = 0; answered = 0;
+    qi = 0; picked = []; role = -1; who = '';
+    nameInput.value = ''; contactInput.value = '';
+    contactForm.hidden = false; sentEl.hidden = true;
   }
   function close() {
     panel.classList.remove('open');
@@ -3863,10 +3985,47 @@ switchTab('websites');
   document.getElementById('quizClose').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   document.getElementById('quizStart').addEventListener('click', function () {
-    qi = 0;
-    buildQuestion();
+    qi = 0; picked = [];
+    buildRoles();
     showScreen('quiz');
   });
+
+  // ==== ВОПРОС 1: РОЛИ ====
+  function buildRoles() {
+    countEl.textContent = 'Вопрос 1 из ' + TOTAL;
+    pctEl.textContent = '0%';
+    qEl.textContent = 'Кто сейчас смотрит это портфолио?';
+    wheel.classList.add('off');
+    rolesBox.classList.add('on');
+    nextBtn.disabled = true;
+    rolesGrid.innerHTML = '';
+    ROLES.forEach(function (r, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-role';
+      b.innerHTML = '<b></b><span></span>';
+      b.querySelector('b').textContent = r.t;
+      b.querySelector('span').textContent = r.d;
+      b.addEventListener('click', function () {
+        role = i;
+        Array.prototype.forEach.call(rolesGrid.children, function (c) { c.classList.remove('on'); });
+        b.classList.add('on');
+        nextBtn.disabled = false;
+      });
+      rolesGrid.appendChild(b);
+    });
+  }
+
+  nextBtn.addEventListener('click', function () {
+    if (qi !== 0 || role < 0) return;
+    who = nameInput.value.trim();
+    picked.push(role);
+    qi = 1;
+    buildQuestion();
+  });
+
+  // ==== ВОПРОСЫ 2–7: КОЛЕСО ====
+  function currentQ() { return QUESTIONS[qi - 1]; }
 
   function itemHeight() {
     var first = list.querySelector('.quiz-item');
@@ -3876,21 +4035,23 @@ switchTab('websites');
   function centerOffset(i, h) { return -(i + 0.5) * h + 0; }
 
   function buildQuestion() {
-    var q = QUESTIONS[qi];
+    var q = currentQ();
+    rolesBox.classList.remove('on');
+    wheel.classList.remove('off');
+    countEl.textContent = 'Вопрос ' + (qi + 1) + ' из ' + TOTAL;
+    pctEl.textContent = Math.round(100 * picked.length / TOTAL) + '%';
     qEl.textContent = q.q;
-    countEl.textContent = 'Вопрос ' + (qi + 1) + ' из ' + QUESTIONS.length;
-    pctEl.textContent = Math.round(100 * answered / QUESTIONS.length) + '%';
     list.innerHTML = '';
-    items = q.options.map(function (text, i) {
+    items = q.options.map(function (opt, i) {
       var el = document.createElement('div');
       el.className = 'quiz-item';
       el.innerHTML = '<span class="quiz-item-pill"></span>';
-      el.querySelector('.quiz-item-pill').textContent = text;
+      el.querySelector('.quiz-item-pill').textContent = opt.d ? opt.t + ' — ' + opt.d : opt.t;
       el.addEventListener('click', function () { pick(i); });
       list.appendChild(el);
       return el;
     });
-    active = 0;               // первый вариант активен сначала
+    active = 0;
     var h = itemHeight();
     offset = target = centerOffset(active, h);
     layout();
@@ -3944,13 +4105,17 @@ switchTab('websites');
   }, { passive: false });
 
   // свайп/драг
-  var dragY = null, dragStart = 0;
+  var dragY = null, dragStart = 0, dragging = false, downId = null;
   wheel.addEventListener('pointerdown', function (e) {
-    dragY = e.clientY; dragStart = offset;
-    wheel.setPointerCapture(e.pointerId);
+    dragY = e.clientY; dragStart = offset; dragging = false; downId = e.pointerId;
   });
   wheel.addEventListener('pointermove', function (e) {
     if (dragY === null) return;
+    if (!dragging && Math.abs(e.clientY - dragY) > 6) {
+      dragging = true;
+      try { wheel.setPointerCapture(downId); } catch (err) {}
+    }
+    if (!dragging) return;
     var h = itemHeight();
     offset = dragStart + (e.clientY - dragY);
     var min = -(items.length - 1) * h, max = 0;
@@ -3959,28 +4124,87 @@ switchTab('websites');
   });
   wheel.addEventListener('pointerup', function () {
     if (dragY === null) return;
-    dragY = null;
-    var h = itemHeight();
-    active = nearestActive(h);
-    spinTo(centerOffset(active, h));
+    var moved = dragging;
+    dragY = null; dragging = false;
+    if (moved) {
+      var h = itemHeight();
+      active = nearestActive(h);
+      spinTo(centerOffset(active, h));
+    }
+    // если это был простой клик (без драга) — обработчик click на пункте всё сделает сам
   });
+  wheel.addEventListener('pointercancel', function () { dragY = null; dragging = false; });
 
-  // выбор варианта: подтверждаем кликнутый и идём дальше
+  // выбор варианта: фиксируем индекс и идём дальше
   function pick(i) {
     active = i;
     var h = itemHeight();
     spinTo(centerOffset(active, h));
     setTimeout(function () {
-      answered = qi + 1;
-      if (qi < QUESTIONS.length - 1) {
+      picked.push(i);
+      if (qi < QUESTIONS.length) {
         qi++;
         buildQuestion();
       } else {
         pctEl.textContent = '100%';
-        showScreen('done');
+        showResult();
       }
     }, 420);
   }
+
+  // ==== ФИНАЛ: МЭТЧ ====
+  function scoreAt(step) {
+    return step === 0 ? ROLES[picked[0]].score : QUESTIONS[step - 1].options[picked[step]].score;
+  }
+
+  function matchPercent() {
+    var sum = 0;
+    for (var i = 0; i < TOTAL; i++) sum += scoreAt(i);
+    return Math.round(sum / TOTAL);
+  }
+
+  function matchPhrase(p) {
+    if (p >= 85) return 'Кажется, мы сработаемся без валерьянки.';
+    if (p >= 70) return 'Выглядит многообещающе — обсудим детали?';
+    if (p >= 50) return 'Мэтч есть, но разминка понадобится.';
+    return 'Ну, попробовать всегда можно.';
+  }
+
+  var summaryText = '';
+  function buildSummary(p) {
+    var lines = [];
+    lines.push('Мэтч ' + p + '% — квиз на портфолио');
+    if (who) lines.push('Кто: ' + who);
+    lines.push('Роль: ' + ROLES[picked[0]].t);
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      lines.push(QUESTIONS[i].q + ' → ' + QUESTIONS[i].options[picked[i + 1]].t);
+    }
+    summaryText = lines.join('\n');
+  }
+
+  function showResult() {
+    var p = matchPercent();
+    document.getElementById('quizMatchPct').textContent = p + '%';
+    document.getElementById('quizDoneTitle').textContent = matchPhrase(p);
+    buildSummary(p);
+    showScreen('done');
+  }
+
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var contact = contactInput.value.trim();
+    if (!contact) return;
+    // Заявка собирается в текст и копируется в буфер, затем открывается Telegram.
+    // Чтобы заявки приходили автоматически, подключите Worker (см. worker/README.md)
+    // и отправляйте summaryText + contact туда fetch'ем.
+    var text = summaryText + '\nКонтакт: ' + contact;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+    window.open('https://t.me/kooodiii', '_blank', 'noopener');
+    contactForm.hidden = true;
+    sentEl.hidden = false;
+  });
 })();
 </script>
 
