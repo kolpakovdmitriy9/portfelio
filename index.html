@@ -734,6 +734,74 @@ touch-action: none;
   font-size:20px;line-height:1;letter-spacing:0;text-transform:uppercase;
 }
 </style>
+
+<style>
+/* === QUIZ-PANEL: боковая панель по клику на goo-strip ===
+   Дизайн из Figma: градиент красный -> черный, белая типографика,
+   белая круглая кнопка со стрелкой, тонкая белая рамка сверху слева. */
+.quiz-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:59}
+.quiz-overlay.open{opacity:1;pointer-events:auto}
+.quiz-panel{
+  position:fixed;top:0;right:0;height:100dvh;width:min(480px,94vw);z-index:60;
+  background:linear-gradient(180deg,#e43636 0%,#b92c2c 38%,#3a1b1b 68%,#100505 100%);
+  color:#fff;transform:translateX(102%);transition:transform .5s cubic-bezier(.22,.61,.36,1);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.quiz-panel.open{transform:translateX(0)}
+.quiz-screen{position:absolute;inset:0;display:flex;flex-direction:column;padding:28px 28px 40px;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.quiz-screen.active{opacity:1;pointer-events:auto}
+
+/* --- стартовый экран --- */
+.quiz-logo-box{width:64px;height:64px;border:1.5px solid rgba(255,255,255,.9);flex:none}
+.quiz-title{font-family:'ONY Track Moscow',sans-serif;font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:-.01em;margin:auto 0 0;color:#1a0505}
+.quiz-sub{font-family:'ONY One',sans-serif;font-size:17px;line-height:1.5;color:rgba(255,255,255,.85);margin:18px 0 0;max-width:34ch}
+.quiz-arrow{
+  align-self:flex-end;margin-top:auto;width:72px;height:72px;border-radius:50%;border:none;cursor:pointer;
+  background:#fff;color:#1a0505;display:grid;place-items:center;flex:none;
+  transition:transform .2s ease;touch-action:manipulation;
+}
+.quiz-arrow:hover{transform:scale(1.06)}
+.quiz-arrow svg{width:28px;height:28px}
+
+/* --- экран вопроса: колесо вариантов --- */
+.quiz-head{display:flex;justify-content:space-between;align-items:baseline;font-family:'ONY One',sans-serif;flex:none}
+.quiz-count{font-size:15px;color:rgba(255,255,255,.75)}
+.quiz-pct{font-family:'ONY Track Moscow',sans-serif;font-size:34px;line-height:1;color:#fff}
+.quiz-q{font-family:'ONY Track Moscow',sans-serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;margin:22px 0 8px;flex:none;color:#1a0505}
+.quiz-wheel{position:relative;flex:1;min-height:0;overflow:hidden;margin:0 -28px}
+/* затухание сверху и снизу колеса */
+.quiz-wheel::before,.quiz-wheel::after{content:'';position:absolute;left:0;right:0;height:32%;z-index:2;pointer-events:none}
+.quiz-wheel::before{top:0;background:linear-gradient(180deg,rgba(228,54,54,.9),transparent)}
+.quiz-wheel::after{bottom:0;background:linear-gradient(0deg,rgba(16,5,5,.9),transparent)}
+.quiz-wheel-list{position:absolute;left:0;right:0;top:50%;will-change:transform}
+.quiz-item{
+  height:64px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'ONY One',sans-serif;font-size:20px;line-height:1.2;color:#fff;
+  will-change:transform,opacity;cursor:pointer;white-space:nowrap;padding:0 20px;
+}
+.quiz-item .quiz-item-pill{display:inline-block;padding:10px 26px;border-radius:999px;transition:background .25s ease,color .25s ease}
+.quiz-item.on .quiz-item-pill{background:rgba(255,255,255,.92);color:#1a0505}
+.quiz-close{
+  align-self:center;margin-top:18px;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);
+  background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer;flex:none;
+  display:grid;place-items:center;transition:background .2s ease;touch-action:manipulation;
+}
+.quiz-close:hover{background:rgba(255,255,255,.12)}
+
+/* --- финальный экран --- */
+.quiz-done-title{font-family:'ONY Track Moscow',sans-serif;font-weight:400;font-size:clamp(34px,8vw,52px);line-height:1.05;margin:auto 0 0;color:#1a0505}
+.quiz-done-sub{font-family:'ONY One',sans-serif;font-size:17px;color:rgba(255,255,255,.85);margin:18px 0 26px}
+.quiz-telegram{
+  display:inline-flex;align-items:center;gap:12px;align-self:flex-start;text-decoration:none;
+  background:#fff;color:#1a0505;font-family:'ONY One',sans-serif;font-size:18px;
+  padding:16px 28px;border-radius:999px;transition:transform .2s ease;
+}
+.quiz-telegram:hover{transform:scale(1.04)}
+@media (max-width:520px){
+  .quiz-item{height:56px;font-size:17px}
+  .quiz-arrow{width:64px;height:64px}
+}
+</style>
 </head>
 <body>
 <div class="hero-container">
@@ -985,6 +1053,41 @@ touch-action: none;
   <span class="goo-w" id="gooA" aria-hidden="true"></span>
   <span class="goo-w" id="gooB" aria-hidden="true"></span>
 </div>
+
+<!-- === QUIZ-PANEL: выезжает справа по клику на goo-strip === -->
+<div class="quiz-overlay" id="quizOverlay"></div>
+<aside class="quiz-panel" id="quizPanel" aria-hidden="true">
+  <!-- стартовый экран -->
+  <div class="quiz-screen active" id="quizIntro">
+    <div class="quiz-logo-box" aria-hidden="true"></div>
+    <h3 class="quiz-title">Расскажите,<br>что не так</h3>
+    <p class="quiz-sub">Три вопроса — и я предложу, как это исправить. Без регистрации и созвонов.</p>
+    <button class="quiz-arrow" id="quizStart" aria-label="Начать">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <!-- экран вопроса -->
+  <div class="quiz-screen" id="quizQuiz">
+    <div class="quiz-head">
+      <span class="quiz-count" id="quizCount">Вопрос 1 из 3</span>
+      <span class="quiz-pct" id="quizPct">0%</span>
+    </div>
+    <h3 class="quiz-q" id="quizQ"></h3>
+    <div class="quiz-wheel" id="quizWheel">
+      <div class="quiz-wheel-list" id="quizList"></div>
+    </div>
+    <button class="quiz-close" id="quizClose" aria-label="Закрыть">&times;</button>
+  </div>
+  <!-- финальный экран -->
+  <div class="quiz-screen" id="quizDone">
+    <h3 class="quiz-done-title">IT&rsquo;S A<br>MATCH?</h3>
+    <p class="quiz-done-sub">Спасибо за ответы — загляните в Telegram, обсудим детали.</p>
+    <a class="quiz-telegram" href="https://t.me/kooodiii" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.6L18.2 7c.4-.3-.1-.5-.6-.2L7.1 13.2l-4.4-1.4c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.2 1.2z"/></svg>
+      Написать в Telegram
+    </a>
+  </div>
+</aside>
 
 
 <div class="cursor-follower" id="follower">
@@ -3647,6 +3750,9 @@ switchTab('websites');
   }
   box.addEventListener('click', function () { go((cur + 1) % WORDS.length); });
 
+  // === QUIZ-PANEL: клик по плашке открывает боковую панель ===
+  // (автосмена фраз при этом продолжается сама по себе)
+
   // Размытие стремится к нулю по мере «прибытия» слова, альфа поднимается рано
   function look(el, f) {
     el.style.filter = f >= 1 ? 'none' : 'blur(' + Math.min(8 / f - 8, 100).toFixed(2) + 'px)';
@@ -3678,6 +3784,190 @@ switchTab('websites');
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+
+// === QUIZ-PANEL: логика панели и колеса вариантов ===
+// Вопросы и варианты — редактируй список QUESTIONS.
+(function () {
+  var QUESTIONS = [
+    {
+      q: 'Где вы сейчас?',
+      options: ['Стратегия не работает', 'Много продуктов', 'Бренд устарел', 'Бренд не считывается', 'Сайт не конвертит', 'Не хватает данных', 'Коммуникация не консистентна']
+    },
+    {
+      q: 'Что хотите получить в первую очередь?',
+      options: ['Понятную стратегию', 'Сильный бренд', 'Сайт, который продаёт', 'Рост конверсии', 'Порядок в продуктах']
+    },
+    {
+      q: 'Когда планируете начать?',
+      options: ['Уже вчера', 'В ближайший месяц', 'В этом квартале', 'Пока присматриваюсь']
+    }
+  ];
+
+  var panel = document.getElementById('quizPanel');
+  var overlay = document.getElementById('quizOverlay');
+  var screens = {
+    intro: document.getElementById('quizIntro'),
+    quiz: document.getElementById('quizQuiz'),
+    done: document.getElementById('quizDone')
+  };
+  if (!panel || !overlay) return;
+
+  var wheel = document.getElementById('quizWheel');
+  var list = document.getElementById('quizList');
+  var qEl = document.getElementById('quizQ');
+  var countEl = document.getElementById('quizCount');
+  var pctEl = document.getElementById('quizPct');
+
+  var qi = 0;                 // номер текущего вопроса
+  var itemH = 64;             // высота строки (должна совпадать с CSS)
+  var active = 0;             // активный вариант (первый по умолчанию)
+  var items = [];
+  var offset = 0;             // текущий сдвиг колеса, px
+  var target = 0;             // куда доворачиваем
+  var raf = null;
+  var answered = 0;
+
+  function showScreen(name) {
+    Object.keys(screens).forEach(function (k) { screens[k].classList.toggle('active', k === name); });
+  }
+
+  function open() {
+    panel.classList.add('open');
+    overlay.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    showScreen('intro');
+    qi = 0; answered = 0;
+  }
+  function close() {
+    panel.classList.remove('open');
+    overlay.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+  }
+
+  document.getElementById('gooStrip').addEventListener('click', open);
+  overlay.addEventListener('click', close);
+  document.getElementById('quizClose').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  document.getElementById('quizStart').addEventListener('click', function () {
+    qi = 0;
+    buildQuestion();
+    showScreen('quiz');
+  });
+
+  function itemHeight() {
+    var first = list.querySelector('.quiz-item');
+    return first ? first.offsetHeight : itemH;
+  }
+
+  function centerOffset(i, h) { return -(i + 0.5) * h + 0; }
+
+  function buildQuestion() {
+    var q = QUESTIONS[qi];
+    qEl.textContent = q.q;
+    countEl.textContent = 'Вопрос ' + (qi + 1) + ' из ' + QUESTIONS.length;
+    pctEl.textContent = Math.round(100 * answered / QUESTIONS.length) + '%';
+    list.innerHTML = '';
+    items = q.options.map(function (text, i) {
+      var el = document.createElement('div');
+      el.className = 'quiz-item';
+      el.innerHTML = '<span class="quiz-item-pill"></span>';
+      el.querySelector('.quiz-item-pill').textContent = text;
+      el.addEventListener('click', function () { pick(i); });
+      list.appendChild(el);
+      return el;
+    });
+    active = 0;               // первый вариант активен сначала
+    var h = itemHeight();
+    offset = target = centerOffset(active, h);
+    layout();
+  }
+
+  function layout() {
+    var h = itemHeight();
+    list.style.transform = 'translateY(' + offset + 'px)';
+    // list прижат к top:50% колеса; центр пункта i = (i+0.5)*h + offset относительно центра
+    items.forEach(function (el, i) {
+      var d = Math.abs((i + 0.5) * h + offset) / h;   // расстояние до центра, в строках
+      var scale = Math.max(1 - d * 0.16, 0.72);
+      var opacity = Math.max(1 - d * 0.38, 0.12);
+      el.style.transform = 'scale(' + scale.toFixed(3) + ')';
+      el.style.opacity = opacity.toFixed(3);
+      el.classList.toggle('on', i === active);
+    });
+  }
+
+  function spinTo(to, instant) {
+    target = to;
+    if (instant) { offset = target; layout(); return; }
+    if (raf) cancelAnimationFrame(raf);
+    var step = function () {
+      offset += (target - offset) * 0.18;
+      if (Math.abs(target - offset) < 0.5) { offset = target; layout(); raf = null; return; }
+      layout();
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  function nearestActive(h) {
+    return Math.max(0, Math.min(items.length - 1, Math.round(-offset / h - 0.5)));
+  }
+
+  // колесо мыши
+  var idle = null;
+  wheel.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var h = itemHeight();
+    offset -= e.deltaY;
+    var min = -(items.length - 1) * h, max = 0;
+    offset = Math.max(min, Math.min(max, offset));
+    layout();
+    clearTimeout(idle);
+    idle = setTimeout(function () {
+      active = nearestActive(h);
+      spinTo(centerOffset(active, h));
+    }, 130);
+  }, { passive: false });
+
+  // свайп/драг
+  var dragY = null, dragStart = 0;
+  wheel.addEventListener('pointerdown', function (e) {
+    dragY = e.clientY; dragStart = offset;
+    wheel.setPointerCapture(e.pointerId);
+  });
+  wheel.addEventListener('pointermove', function (e) {
+    if (dragY === null) return;
+    var h = itemHeight();
+    offset = dragStart + (e.clientY - dragY);
+    var min = -(items.length - 1) * h, max = 0;
+    offset = Math.max(min, Math.min(max, offset));
+    layout();
+  });
+  wheel.addEventListener('pointerup', function () {
+    if (dragY === null) return;
+    dragY = null;
+    var h = itemHeight();
+    active = nearestActive(h);
+    spinTo(centerOffset(active, h));
+  });
+
+  // выбор варианта: подтверждаем кликнутый и идём дальше
+  function pick(i) {
+    active = i;
+    var h = itemHeight();
+    spinTo(centerOffset(active, h));
+    setTimeout(function () {
+      answered = qi + 1;
+      if (qi < QUESTIONS.length - 1) {
+        qi++;
+        buildQuestion();
+      } else {
+        pctEl.textContent = '100%';
+        showScreen('done');
+      }
+    }, 420);
+  }
 })();
 </script>
 
