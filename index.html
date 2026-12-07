@@ -3,15 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Портфолио</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<title>Дмитрий Колпаков — UX/UI дизайнер</title>
+<meta name="description" content="Портфолио Дмитрия Колпакова: дизайн сайтов, брендинг и приложений. 12 лет в профессии — от идеи до готового продукта.">
+<meta property="og:title" content="Дмитрий Колпаков — UX/UI дизайнер">
+<meta property="og:description" content="Дизайн сайтов, брендинг и приложений. 12 лет в профессии — от идеи до готового продукта.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolpakovdmitriy9.github.io/portfelio/">
+<meta property="og:image" content="https://kolpakovdmitriy9.github.io/portfelio/files/img/tseh1.webp">
+<meta name="theme-color" content="#f5322b">
+<link rel="icon" type="image/png" href="files/hero-mark.png">
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="font" href="https://kolpakovdmitriy9.github.io/newbring.github.io/lovelllas.hyperesources/ONYTrackMoscow-Condenced_1.woff" type="font/woff" crossorigin>
+<link rel="preload" as="font" href="https://kolpakovdmitriy9.github.io/newbring.github.io/lovelllas.hyperesources/SuisseIntl-Regular.woff" type="font/woff" crossorigin>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 @font-face{font-family:'ONY Track Moscow';src:url('https://kolpakovdmitriy9.github.io/newbring.github.io/lovelllas.hyperesources/ONYTrackMoscow-Condenced_1.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'ONY One';src:url('https://kolpakovdmitriy9.github.io/newbring.github.io/lovelllas.hyperesources/SuisseIntl-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'ONY One';src:url('https://kolpakovdmitriy9.github.io/newbring.github.io/lovelllas.hyperesources/SuisseIntl-Book.woff') format('woff');font-weight:300;font-style:normal;font-display:swap}
 html{height:100%}
 body{margin:0;padding:0 0 80px;width:100%;overflow-x:hidden;font-family:'ONY One',sans-serif;background:#fff;display:block;-webkit-tap-highlight-color:transparent}
 body.design{background:linear-gradient(to bottom,#fff,#FDF7F3);background-attachment:fixed}
@@ -3846,6 +3856,9 @@ switchTab('websites');
   }
 
   document.getElementById('gooStrip').addEventListener('click', open);
+  // главный CTA в hero открывает ту же квиз-панель
+  var ctaBtn = document.querySelector('.cta-button');
+  if (ctaBtn) ctaBtn.addEventListener('click', open);
   overlay.addEventListener('click', close);
   document.getElementById('quizClose').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
