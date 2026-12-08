@@ -858,6 +858,95 @@ touch-action: none;
   .quiz-item{height:56px;font-size:17px}
   .quiz-arrow{width:64px;height:64px}
 }
+
+/* Figma 317:101 / 317:117 — 398 × 800 */
+.quiz-overlay{background:rgba(0,0,0,.68)}
+.quiz-panel{width:min(398px,100vw);background:linear-gradient(180deg,#ef3034 0%,#e82c31 18%,#a42225 41%,#481012 65%,#0e0505 92%,#210c0d 100%);color:#fff}
+.quiz-screen{padding:30px 26px 48px;box-sizing:border-box}
+.quiz-screen:not(.active){visibility:hidden}.quiz-screen.active{visibility:visible}
+.quiz-logo-box{width:64px;height:64px;border:0;background:url('files/hero-mark.png') center/contain no-repeat;filter:brightness(0) invert(1);flex:none}
+.quiz-title{font:400 56px/.98 'ONY Track Moscow',sans-serif;text-transform:uppercase;letter-spacing:0;color:white;margin:58px 0 24px}
+.quiz-sub{font:400 20px/1.2 'ONY One',sans-serif;color:white;margin:0;max-width:314px}
+.quiz-arrow,.quiz-next{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);width:76px;height:76px;padding:0;border-radius:50%;background:white;color:#111;display:grid;place-items:center;margin:0;border:0}
+.quiz-arrow:hover,.quiz-next:hover{transform:translateX(-50%) scale(1.05)}
+.quiz-arrow svg,.quiz-next svg{width:32px;height:32px;stroke-width:1.5}
+.quiz-q{font:400 20px/1.2 'ONY One',sans-serif;color:white;margin:0;max-width:314px}
+.quiz-wheel{position:absolute;top:47%;bottom:20%;left:26px;right:24px;margin:0;touch-action:none;user-select:none;cursor:grab}
+.quiz-wheel:active{cursor:grabbing}.quiz-wheel::before,.quiz-wheel::after{display:none}
+.quiz-item{height:64px;padding:0;color:white;font:400 20px/1.2 'ONY One',sans-serif;white-space:nowrap;letter-spacing:-.01em}
+.quiz-item .quiz-item-pill,.quiz-item.on .quiz-item-pill{display:grid;place-items:center;width:100%;height:58px;padding:0 12px;box-sizing:border-box;background:rgba(255,255,255,.12);color:white;border-radius:999px}
+.quiz-item:focus-visible .quiz-item-pill{outline:1px solid white;outline-offset:-2px}
+.quiz-head{position:absolute;bottom:48px;left:26px;right:26px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.quiz-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.quiz-pct{font:400 42px/1 'ONY Track Moscow',sans-serif;color:white}
+.quiz-progress{display:flex;gap:5px;height:32px}.quiz-progress i{display:block;width:3px;height:32px;border-radius:2px;background:rgba(255,255,255,.22)}.quiz-progress i.on{background:#fff}
+.quiz-close{position:absolute;top:30px;right:26px;width:32px;height:32px;margin:0;border:0;color:white;background:none;font-size:26px;opacity:.65;z-index:3}
+.quiz-next[hidden]{display:none}.quiz-roles{display:none!important}
+.quiz-done-title{color:white;font-family:'ONY Track Moscow',sans-serif}.quiz-match-pct{color:white}.quiz-match{margin:28px 0 0}.quiz-done-title{margin:22px 0 0}.quiz-contact{margin-top:auto}.quiz-panel .quiz-contact[hidden],.quiz-panel .quiz-sent[hidden]{display:none}
+@media(max-height:720px){.quiz-screen{padding-top:22px}.quiz-title{margin-top:32px;font-size:48px;margin-bottom:16px}.quiz-logo-box{width:54px;height:54px}.quiz-arrow,.quiz-next{bottom:28px;width:64px;height:64px}.quiz-head{bottom:28px}.quiz-wheel{top:45%;bottom:19%}.quiz-item{height:56px}.quiz-item .quiz-item-pill,.quiz-item.on .quiz-item-pill{height:50px}}
+@media(max-width:380px){.quiz-screen{padding-left:20px;padding-right:20px}.quiz-wheel{left:20px;right:20px}.quiz-title{font-size:48px}.quiz-item{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.quiz-panel,.quiz-screen{transition:none}}
+
+/* Match wheel — Figma dimensions and continuous spacing */
+.quiz-logo-box{background:none;filter:none;border:0;line-height:0}
+.quiz-logo-box svg{display:block;width:100%;height:100%}
+.quiz-wheel{top:37%;bottom:15%;overflow:hidden;mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 72%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 72%,transparent 100%)}
+.quiz-wheel-list{top:48%;height:0;overflow:visible}
+.quiz-item{position:absolute;left:50%;top:0;margin:0;padding:0;box-sizing:border-box;line-height:1.2;letter-spacing:0;will-change:transform,width,height,opacity,filter}
+.quiz-item .quiz-item-pill,.quiz-item.on .quiz-item-pill{height:100%;width:100%;padding:0 12px;background:rgba(255,255,255,.12);transition:background .2s ease}
+.quiz-item:hover .quiz-item-pill{background:rgba(255,255,255,.20)}
+.quiz-wheel-list.is-picking .quiz-item.on .quiz-item-pill{background:rgba(255,255,255,.30)}
+.quiz-close{position:absolute;top:auto;right:auto;bottom:48px;left:50%;transform:translateX(-50%);width:76px;height:76px;padding:0;margin:0;border:0;border-radius:50%;background:#fff;color:#111;opacity:1;display:grid;place-items:center;transition:transform .2s ease}
+.quiz-close:hover{background:#fff;transform:translateX(-50%) scale(1.05)}
+.quiz-close svg{width:32px;height:32px}
+@media(max-height:720px){.quiz-wheel{top:37%;bottom:16%}.quiz-close{bottom:28px;width:64px;height:64px}}
+@media(max-width:380px){.quiz-item .quiz-item-pill{padding:0 4px}}
+
+/* Match choreography */
+.quiz-close{display:none!important}
+.quiz-progress i{transition:background .55s ease,opacity .55s ease}
+.quiz-progress i[hidden]{display:none!important}
+.quiz-progress i.attention{animation:quizPulse .65s ease-in-out 1}
+@keyframes quizPulse{0%,100%{background:#fff}50%{background:rgba(255,255,255,.22)}}
+.quiz-pct,.quiz-match-pct{display:inline-flex;align-items:baseline;white-space:nowrap}
+.quiz-pct .t-reel-col,.quiz-match-pct .t-reel-col{height:1em;line-height:1em}
+.quiz-item{cursor:pointer;touch-action:none}
+.quiz-wheel{mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 76%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 76%,transparent)}
+.quiz-wheel-list.is-transitioning{pointer-events:none}
+.quiz-morph{position:fixed;z-index:65;display:grid;place-items:center;pointer-events:none;border-radius:999px;overflow:hidden;font:400 20px/1.2 'ONY One',sans-serif;color:white}
+.quiz-morph svg,.quiz-morph span{grid-area:1/1}.quiz-morph svg{width:32px;height:32px;color:#111}.quiz-morph span{opacity:0}
+.quiz-q{will-change:opacity,filter}
+/* 322:109: white 86 × 76 capsule; clipping only at the panel's horizontal edges. */
+.quiz-arrow{width:86px;height:76px;border-radius:999px;transform:translateX(-50%);transition:opacity .22s ease;box-sizing:border-box}
+.quiz-arrow:hover,.quiz-arrow:active{transform:translateX(-50%);opacity:.78}
+.quiz-next:hover{transform:translateX(-50%);opacity:.78}
+.quiz-send,.quiz-telegram{transition:opacity .22s ease}
+.quiz-send:hover,.quiz-telegram:hover{transform:none;opacity:.78}
+.quiz-send:disabled{opacity:.55;cursor:wait}
+.quiz-item:hover .quiz-item-pill{background:rgba(255,255,255,.12);opacity:.82}
+.quiz-item .quiz-item-pill{transition:background .2s ease,opacity .2s ease}
+.quiz-wheel{left:0;right:0;margin:0}
+.quiz-wheel-list{left:26px;right:24px}
+.quiz-form-status{font:400 14px/1.35 'ONY One',sans-serif;color:rgba(255,255,255,.84);margin:0;min-height:0}
+.quiz-form-status:empty{display:none}
+.quiz-form-note{font:400 12px/1.35 'ONY One',sans-serif;color:rgba(255,255,255,.60);margin:0}
+@media(max-width:380px){.quiz-wheel{left:0;right:0}.quiz-wheel-list{left:20px;right:20px}}
+@media(prefers-reduced-motion:reduce){.quiz-arrow,.quiz-send,.quiz-item .quiz-item-pill{transition:none}}
+@media(prefers-reduced-motion:reduce){.quiz-progress i[hidden]{display:none!important}
+.quiz-progress i.attention{animation:none}.quiz-progress i{transition:none}}
+
+/* Shared, stationary header and reliable question transitions. */
+.quiz-static-header{position:absolute;inset:0 0 auto;z-index:2;padding:30px 26px 0;box-sizing:border-box;pointer-events:none;display:flex;flex-direction:column}
+.quiz-result-active .quiz-static-header{display:none}
+.quiz-static-header .quiz-q{opacity:1;filter:none;min-height:48px}
+.quiz-progress i,.quiz-progress i.attention{animation:none;background:#fff;opacity:.22;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+.quiz-progress i.on{opacity:1}
+.quiz-pct .t-reel-col,.quiz-match-pct .t-reel-col{mask-image:none;-webkit-mask-image:none}
+.quiz-pct.is-rolling .t-reel-col,.quiz-match-pct.is-rolling .t-reel-col{mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.4) 9%,#000 25%,#000 75%,rgba(0,0,0,.4) 91%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.4) 9%,#000 25%,#000 75%,rgba(0,0,0,.4) 91%,transparent 100%)}
+.quiz-done-title{text-transform:uppercase}
+@media(max-height:720px){.quiz-static-header{padding-top:22px}}
+@media(max-width:380px){.quiz-static-header{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.quiz-progress i,.quiz-progress i.attention{transition:none}}
 </style>
 </head>
 <body>
@@ -1115,21 +1204,22 @@ touch-action: none;
 <div class="quiz-overlay" id="quizOverlay"></div>
 <aside class="quiz-panel" id="quizPanel" aria-hidden="true">
   <!-- стартовый экран -->
+  <div class="quiz-static-header" id="quizStaticHeader">
+    <div class="quiz-logo-box" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.3066 64.0001L14.4434 66.0001L51.4414 68.0001L51.623 64.0001H14.3066ZM0 6.10352e-05V64.0001H14.3066L13.0283 45.3702C10.7332 46.1467 8.95488 48.2313 6.57715 47.0342C4.56705 46.0222 3.21307 44.7423 3.02051 42.5001C2.80092 39.9425 4.35764 38.145 6.67188 37.0342C8.93386 35.9486 10.5426 37.867 12.5879 38.9493L10.9434 15.0001L28.1777 15.6768C27.274 14.0053 26.1563 12.512 27.084 10.6251C28.0769 8.60557 29.3438 7.23932 31.584 7.02545C34.1393 6.7815 35.9513 8.32155 37.084 10.6251C38.0825 12.6558 36.6345 14.1798 35.5605 15.9669L53.7695 16.6827L52.7725 38.6612C54.6611 37.5804 56.2261 35.9588 58.3438 37.0001C60.6472 38.1328 62.1873 39.9447 61.9434 42.5001C61.7295 44.7402 60.3632 46.0072 58.3438 47.0001C56.1512 48.0779 54.4896 46.3963 52.4629 45.4952L51.623 64.0001H64V6.10352e-05H0Z" fill="white"/></svg></div>
+    <h3 class="quiz-title">IT’S A MATCH?</h3>
+    <h3 class="quiz-q" id="quizQ">Проверим, насколько мы подходим друг другу</h3>
+  </div>
   <div class="quiz-screen active" id="quizIntro">
-    <div class="quiz-logo-box" aria-hidden="true"></div>
-    <h3 class="quiz-title">Расскажите,<br>что не так</h3>
-    <p class="quiz-sub">Семь вопросов — и узнаем, насколько мы совместимы. Без регистрации и созвонов.</p>
     <button class="quiz-arrow" id="quizStart" aria-label="Начать">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:2.6"><path d="M6 16h20M16 6l10 10-10 10"/></svg>
     </button>
   </div>
   <!-- экран вопроса -->
   <div class="quiz-screen" id="quizQuiz">
     <div class="quiz-head">
       <span class="quiz-count" id="quizCount">Вопрос 1 из 7</span>
-      <span class="quiz-pct" id="quizPct">0%</span>
+      <span class="quiz-pct" id="quizPct">0%</span><span class="quiz-progress" id="quizProgress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </div>
-    <h3 class="quiz-q" id="quizQ"></h3>
     <!-- колесо вариантов (вопросы 2–7) -->
     <div class="quiz-wheel" id="quizWheel">
       <div class="quiz-wheel-list" id="quizList"></div>
@@ -1139,24 +1229,22 @@ touch-action: none;
       <div class="quiz-roles-grid" id="quizRolesGrid"></div>
       <input class="quiz-name" id="quizName" type="text" placeholder="Имя и компания — Аня, HR в Сбер" autocomplete="off">
     </div>
-    <button class="quiz-next" id="quizNext" disabled>Дальше
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </button>
-    <button class="quiz-close" id="quizClose" aria-label="Закрыть">&times;</button>
+    <button class="quiz-close" id="quizClose" aria-label="Закрыть"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 7L25 25M25 7L7 25"/></svg></button>
   </div>
   <!-- финальный экран: процент мэтча + контакт -->
   <div class="quiz-screen" id="quizDone">
     <div class="quiz-match" id="quizMatch">
       <span class="quiz-match-pct" id="quizMatchPct">0%</span>
-      <span class="quiz-match-lbl">match</span>
     </div>
-    <h3 class="quiz-done-title" id="quizDoneTitle">Кажется, мы сработаемся<br>без валерьянки</h3>
-    <p class="quiz-done-sub">Куда скинуть резюме или где продолжим диалог?</p>
+    <h3 class="quiz-done-title" id="quizDoneTitle">КАЖЕТСЯ, МЫ СРАБОТАЕМСЯ<br>БЕЗ ВАЛЕРЬЯНКИ.</h3>
+    <p class="quiz-done-sub" id="quizDoneSub">Оставьте свой Telegram, чтобы продолжить диалог.</p>
     <form class="quiz-contact" id="quizContact">
-      <input class="quiz-name" id="quizContactInput" type="text" placeholder="Telegram @username или почта" autocomplete="off" required>
+      <input class="quiz-name" id="quizContactInput" type="text" placeholder="Telegram @username" aria-label="Ваш Telegram username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" required>
+      <p class="quiz-form-note">Нажимая «Отправить мэтч», вы передаёте свой Telegram и ответы владельцу портфолио для связи.</p>
       <button class="quiz-send" type="submit">Отправить мэтч</button>
+      <p class="quiz-form-status" id="quizFormStatus" role="status" aria-live="polite"></p>
     </form>
-    <p class="quiz-sent" id="quizSent" hidden>Мэтч отправлен — скоро напишу сам. А пока можно заглянуть в <a href="https://t.me/kooodiii" target="_blank" rel="noopener">Telegram</a>.</p>
+    <p class="quiz-sent" id="quizSent" role="status" hidden>Мэтч отправлен. Я получил ваши ответы и контакт в Telegram.</p>
   </div>
 </aside>
 
@@ -3923,6 +4011,7 @@ switchTab('websites');
       ]
     }
   ];
+  var SHORT = [["Веб / приложение", "B2B / CRM / ERP", "Агентство / студия", "Стартап с нуля"], ["Цель и свобода", "ТЗ и референсы", "Копия скриншота", "Пять вариантов"], ["Живая дизайн-система", "Система в процессе", "Хаос в Figma", "Без системы"], ["Данные и аргументы", "Совместное обсуждение", "Субъективные правки", "Ночные правки"], ["Полная удалёнка", "Гибридный формат", "Офис с контролем", "По времени МСК"], ["Полный цикл", "Макеты и прототипы", "Только визуал", "Дизайн и фронтенд"]];
   var TOTAL = QUESTIONS.length + 1; // +1 — вопрос с ролями
 
   var panel = document.getElementById('quizPanel');
@@ -3942,10 +4031,15 @@ switchTab('websites');
   var rolesBox = document.getElementById('quizRoles');
   var rolesGrid = document.getElementById('quizRolesGrid');
   var nameInput = document.getElementById('quizName');
-  var nextBtn = document.getElementById('quizNext');
   var contactForm = document.getElementById('quizContact');
   var contactInput = document.getElementById('quizContactInput');
   var sentEl = document.getElementById('quizSent');
+  var formStatus = document.getElementById('quizFormStatus');
+  var sendButton = contactForm.querySelector('button[type="submit"]');
+  var doneSub = document.getElementById('quizDoneSub');
+  var MATCH_MIN = 85;
+  var MATCH_API = window.EXP_MATCH_API || 'https://designer-proxy.12deman58.workers.dev/match';
+  var sending = false, submitRun = 0, sendController = null;
 
   var qi = 0;                 // 0 — экран ролей, 1..QUESTIONS.length — колесо
   var itemH = 64;
@@ -3958,20 +4052,35 @@ switchTab('websites');
   var picked = [];            // индексы выбранных вариантов по каждому шагу
   var who = '';               // имя и компания
 
+  function resetContact(){
+    submitRun++;
+    if(sendController) sendController.abort();
+    sendController=null; sending=false; sendButton.disabled=false;
+    sendButton.textContent='Отправить мэтч'; formStatus.textContent='';
+  }
+  var currentQIntro = 'Проверим, насколько мы подходим друг другу';
+  function resetQuestionMotion(){ qEl.getAnimations().forEach(function(a){a.cancel();}); qEl.style.opacity='1'; qEl.style.filter='none'; }
   function showScreen(name) {
     Object.keys(screens).forEach(function (k) { screens[k].classList.toggle('active', k === name); });
+    panel.classList.toggle('quiz-result-active', name === 'done');
+    if(name === 'intro') { resetQuestionMotion(); qEl.textContent = currentQIntro; }
   }
 
   function open() {
     panel.classList.add('open');
     overlay.classList.add('open');
     panel.setAttribute('aria-hidden', 'false');
+    stopMotion(); picking=false; lastPct=0; pctEl._reelRun=(pctEl._reelRun||0)+1; pctEl.classList.remove('is-rolling'); pctEl.textContent='0%';
     showScreen('intro');
     qi = 0; picked = []; role = -1; who = '';
     nameInput.value = ''; contactInput.value = '';
+    resetContact();
     contactForm.hidden = false; sentEl.hidden = true;
   }
   function close() {
+    resetContact();
+    stopMotion(); clearTimeout(pickTimer); clearTimeout(idle); picking = false; dragY=null; dragging=false;
+    if (raf) cancelAnimationFrame(raf); raf = null;
     panel.classList.remove('open');
     overlay.classList.remove('open');
     panel.setAttribute('aria-hidden', 'true');
@@ -3984,52 +4093,47 @@ switchTab('websites');
   overlay.addEventListener('click', close);
   document.getElementById('quizClose').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  document.getElementById('quizStart').addEventListener('click', function () {
-    qi = 0; picked = [];
-    buildRoles();
-    showScreen('quiz');
+  var reduceQuiz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var epoch = 0, morph = null, anims = [], lastPct = 0;
+  function motion(el, frames, options) {
+    if (reduceQuiz) options = Object.assign({},options,{duration:1,delay:0});
+    var a = el.animate(frames,options); anims.push(a);
+    return a.finished.catch(function(){});
+  }
+  function stopMotion(){ epoch++; anims.forEach(function(a){a.cancel();}); anims=[]; if(morph){morph.remove();morph=null;} list.classList.remove('is-transitioning'); items.forEach(function(el){el.style.visibility='';}); }
+  var startButton = document.getElementById('quizStart');
+  startButton.addEventListener('click', async function () {
+    if(picking) return;
+    var run=++epoch; picking=true; qi=0; picked=[];
+    var from=startButton.getBoundingClientRect();
+    buildRoles(); showScreen('quiz'); layout();
+    var first=items[0], to=first.getBoundingClientRect();
+    items.forEach(function(el){el.style.visibility='hidden';});
+    morph=document.createElement('div'); morph.className='quiz-morph';
+    morph.innerHTML=startButton.innerHTML+'<span>HR / рекрутер</span>';
+    document.body.appendChild(morph);
+    var m=morph, icon=m.querySelector('svg'), label=m.querySelector('span');
+    Object.assign(m.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px',background:'rgba(255,255,255,.12)'});
+    var E='cubic-bezier(.22,1,.36,1)';
+    var morphDone = Promise.all([
+      motion(m,[{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px',background:'white'},{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px',background:'rgba(255,255,255,.12)'}],{duration:850,easing:E,fill:'both'}),
+      motion(icon,[{opacity:1},{opacity:0}],{duration:210,fill:'both'}),
+      motion(label,[{opacity:0},{opacity:1}],{duration:400,delay:260,fill:'both'})
+    ]).then(function(){if(run!==epoch)return;first.style.visibility='';m.remove();morph=null;});
+    var lowerDone = Promise.all(items.slice(1).map(function(el,i){
+      el.style.visibility='';
+      return motion(el,[{opacity:0,translate:'0 '+(16+i*13)+'px',filter:'blur(6px)'},{opacity:el.style.opacity,translate:'0 0',filter:el.style.filter}],{duration:670,delay:260+i*85,easing:E,fill:'backwards'});
+    }));
+    await Promise.all([morphDone,lowerDone]);
+    if(run===epoch)picking=false;
   });
 
   // ==== ВОПРОС 1: РОЛИ ====
-  function buildRoles() {
-    countEl.textContent = 'Вопрос 1 из ' + TOTAL;
-    pctEl.textContent = '0%';
-    qEl.textContent = 'Кто сейчас смотрит это портфолио?';
-    wheel.classList.add('off');
-    rolesBox.classList.add('on');
-    nextBtn.disabled = true;
-    rolesGrid.innerHTML = '';
-    ROLES.forEach(function (r, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'quiz-role';
-      b.innerHTML = '<b></b><span></span>';
-      b.querySelector('b').textContent = r.t;
-      b.querySelector('span').textContent = r.d;
-      b.addEventListener('click', function () {
-        role = i;
-        Array.prototype.forEach.call(rolesGrid.children, function (c) { c.classList.remove('on'); });
-        b.classList.add('on');
-        nextBtn.disabled = false;
-      });
-      rolesGrid.appendChild(b);
-    });
-  }
-
-  nextBtn.addEventListener('click', function () {
-    if (qi !== 0 || role < 0) return;
-    who = nameInput.value.trim();
-    picked.push(role);
-    qi = 1;
-    buildQuestion();
-  });
-
-  // ==== ВОПРОСЫ 2–7: КОЛЕСО ====
-  function currentQ() { return QUESTIONS[qi - 1]; }
+  function buildRoles() { buildQuestion(); }
+  function currentQ() { return qi === 0 ? {q:'Проверим, насколько мы подходим друг другу', options:ROLES} : QUESTIONS[qi - 1]; }
 
   function itemHeight() {
-    var first = list.querySelector('.quiz-item');
-    return first ? first.offsetHeight : itemH;
+    return 70; // virtual scroll pitch; rendered geometry is calculated separately
   }
 
   function centerOffset(i, h) { return -(i + 0.5) * h + 0; }
@@ -4039,15 +4143,21 @@ switchTab('websites');
     rolesBox.classList.remove('on');
     wheel.classList.remove('off');
     countEl.textContent = 'Вопрос ' + (qi + 1) + ' из ' + TOTAL;
-    pctEl.textContent = Math.round(100 * picked.length / TOTAL) + '%';
+    updateProgress();
+    resetQuestionMotion();
     qEl.textContent = q.q;
+    list.classList.remove('is-picking');
     list.innerHTML = '';
     items = q.options.map(function (opt, i) {
       var el = document.createElement('div');
       el.className = 'quiz-item';
       el.innerHTML = '<span class="quiz-item-pill"></span>';
-      el.querySelector('.quiz-item-pill').textContent = opt.d ? opt.t + ' — ' + opt.d : opt.t;
-      el.addEventListener('click', function () { pick(i); });
+      el.querySelector('.quiz-item-pill').textContent = qi === 0 ? ["HR / рекрутер", "Дизайн-лид / арт-директор", "Фаундер / руководитель", "Просто смотрю"][i] : SHORT[qi - 1][i];
+      el.setAttribute('aria-label', opt.t);
+      el.setAttribute('role', 'button');
+      el.tabIndex = 0;
+      el.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
+      el.addEventListener('click', function () { if(dragging || performance.now() < suppressClickUntil || idle || raf) return; pick(i); });
       list.appendChild(el);
       return el;
     });
@@ -4059,15 +4169,30 @@ switchTab('websites');
 
   function layout() {
     var h = itemHeight();
-    list.style.transform = 'translateY(' + offset + 'px)';
-    // list прижат к top:50% колеса; центр пункта i = (i+0.5)*h + offset относительно центра
-    items.forEach(function (el, i) {
-      var d = Math.abs((i + 0.5) * h + offset) / h;   // расстояние до центра, в строках
-      var scale = Math.max(1 - d * 0.16, 0.72);
-      var opacity = Math.max(1 - d * 0.38, 0.12);
-      el.style.transform = 'scale(' + scale.toFixed(3) + ')';
-      el.style.opacity = opacity.toFixed(3);
-      el.classList.toggle('on', i === active);
+    var position = Math.max(0, Math.min(items.length - 1, -offset / h - 0.5));
+    var base = 64, gap = 6, cursor = 0;
+    var rows = items.map(function(el, i) {
+      var d = Math.abs(i - position);
+      // Figma: 348×64, 286×53, 232×43; interpolate continuously.
+      var scale = d <= 1 ? 1 - d * (1 - 286/348) : d <= 2 ? (286 - (d-1)*54)/348 : Math.max(.50, (232-(d-2)*45)/348);
+      var height = base * scale;
+      var row = {el:el, d:d, height:height, width:scale*100, center:cursor + height/2};
+      cursor += height + gap;
+      return row;
+    });
+    if (!rows.length) return;
+    var lo = Math.floor(position), hi = Math.min(rows.length-1, lo+1);
+    var anchor = rows[lo].center + (rows[hi].center-rows[lo].center)*(position-lo);
+    list.style.transform = 'none';
+    rows.forEach(function(row,i) {
+      var el=row.el, d=row.d;
+      el.style.height=row.height+'px';
+      el.style.width=row.width+'%';
+      el.style.fontSize=(20*row.width/100*Math.min(1,list.clientWidth/348))+'px';
+      el.style.transform='translate(-50%,'+(row.center-anchor-row.height/2)+'px)';
+      el.style.opacity=Math.max(0,1-d*.29);
+      el.style.filter='blur('+Math.max(0,d-1.8)*1.5+'px)';
+      el.classList.toggle('on',i===Math.round(position));
     });
   }
 
@@ -4076,7 +4201,7 @@ switchTab('websites');
     if (instant) { offset = target; layout(); return; }
     if (raf) cancelAnimationFrame(raf);
     var step = function () {
-      offset += (target - offset) * 0.18;
+      offset += (target - offset) * 0.12;
       if (Math.abs(target - offset) < 0.5) { offset = target; layout(); raf = null; return; }
       layout();
       raf = requestAnimationFrame(step);
@@ -4088,25 +4213,28 @@ switchTab('websites');
     return Math.max(0, Math.min(items.length - 1, Math.round(-offset / h - 0.5)));
   }
 
+  window.addEventListener('resize', function(){ if(items.length) layout(); });
+
   // колесо мыши
   var idle = null;
   wheel.addEventListener('wheel', function (e) {
     e.preventDefault();
-    var h = itemHeight();
-    offset -= e.deltaY;
-    var min = -(items.length - 1) * h, max = 0;
-    offset = Math.max(min, Math.min(max, offset));
-    layout();
+    if (picking) return;
+    if (!items.length) return;
+    var h=itemHeight(), delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?140:1);
+    if(!idle) target=offset;
+    target=Math.max(centerOffset(items.length-1,h),Math.min(centerOffset(0,h),target-Math.max(-30,Math.min(30,delta*.32))));
+    spinTo(target);
+    suppressClickUntil=performance.now()+400;
     clearTimeout(idle);
-    idle = setTimeout(function () {
-      active = nearestActive(h);
-      spinTo(centerOffset(active, h));
-    }, 130);
+    idle=setTimeout(function(){idle=null;active=Math.max(0,Math.min(items.length-1,Math.round(-target/h-.5)));spinTo(centerOffset(active,h));},180);
   }, { passive: false });
 
   // свайп/драг
-  var dragY = null, dragStart = 0, dragging = false, downId = null;
+  var dragY = null, dragStart = 0, dragging = false, downId = null, suppressClickUntil = 0;
   wheel.addEventListener('pointerdown', function (e) {
+    if (picking || idle || performance.now()<suppressClickUntil) return;
+    if (raf) cancelAnimationFrame(raf); raf = null; clearTimeout(idle); idle=null;
     dragY = e.clientY; dragStart = offset; dragging = false; downId = e.pointerId;
   });
   wheel.addEventListener('pointermove', function (e) {
@@ -4118,7 +4246,7 @@ switchTab('websites');
     if (!dragging) return;
     var h = itemHeight();
     offset = dragStart + (e.clientY - dragY);
-    var min = -(items.length - 1) * h, max = 0;
+    var min = centerOffset(items.length - 1, h), max = centerOffset(0, h);
     offset = Math.max(min, Math.min(max, offset));
     layout();
   });
@@ -4127,29 +4255,61 @@ switchTab('websites');
     var moved = dragging;
     dragY = null; dragging = false;
     if (moved) {
+      suppressClickUntil = performance.now() + 350;
       var h = itemHeight();
       active = nearestActive(h);
       spinTo(centerOffset(active, h));
     }
     // если это был простой клик (без драга) — обработчик click на пункте всё сделает сам
   });
-  wheel.addEventListener('pointercancel', function () { dragY = null; dragging = false; });
+  wheel.addEventListener('pointercancel', function () { dragY = null; dragging = false; active = nearestActive(itemHeight()); spinTo(centerOffset(active, itemHeight())); });
+  wheel.addEventListener('keydown', function(e) { if (!['ArrowUp','ArrowDown'].includes(e.key) || picking) return; e.preventDefault(); active = Math.max(0, Math.min(items.length - 1, active + (e.key === 'ArrowDown' ? 1 : -1))); spinTo(centerOffset(active, itemHeight())); items[active].focus({preventScroll:true}); });
 
   // выбор варианта: фиксируем индекс и идём дальше
-  function pick(i) {
-    active = i;
-    var h = itemHeight();
-    spinTo(centerOffset(active, h));
-    setTimeout(function () {
-      picked.push(i);
-      if (qi < QUESTIONS.length) {
-        qi++;
-        buildQuestion();
-      } else {
-        pctEl.textContent = '100%';
-        showResult();
-      }
-    }, 420);
+  var picking = false, pickTimer = null;
+  function rollPercent(el, from, to) {
+    var reelRun=(el._reelRun||0)+1; el._reelRun=reelRun;
+    el.classList.remove('is-rolling');
+    el.setAttribute('aria-label',to+'%');
+    if(reduceQuiz || from===to){el.textContent=to+'%';return;}
+    el.classList.add('is-rolling'); var rolls=[];
+    var old=String(from), next=String(to), n=next.length;
+    old=old.padStart(n,'0');el.textContent='';
+    next.split('').forEach(function(d,i){
+      var col=document.createElement('span'), strip=document.createElement('span');
+      col.className='t-reel-col';strip.className='t-reel-strip';col.setAttribute('aria-hidden','true');
+      var start=Number(old[old.length-n+i]||0), end=Number(d), count=(end-start+10)%10+10;
+      for(var j=0;j<=count;j++){var digit=document.createElement('span');digit.className='t-reel-digit';digit.textContent=(start+j)%10;strip.appendChild(digit);}
+      col.appendChild(strip);el.appendChild(col);
+      rolls.push(motion(strip,[{transform:'translateY(0)',filter:'blur(0px)'},{transform:'translateY(-'+(count*.78)+'em)',filter:'blur(1.6px)',offset:.42},{transform:'translateY(-'+count+'em)',filter:'blur(0px)'}],{duration:1400,delay:i*90,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}));
+    });el.append('%');
+    Promise.all(rolls).then(function(){if(el._reelRun!==reelRun)return;el.textContent=to+'%';el.classList.remove('is-rolling');});
+  }
+  function updateProgress(){
+    var value=picked.length?Math.round(picked.reduce(function(sum,_,i){return sum+scoreAt(i);},0)/picked.length):0;
+    if(value!==lastPct){rollPercent(pctEl,lastPct,value);lastPct=value;}
+    document.querySelectorAll('#quizProgress i').forEach(function(el,i){
+      el.hidden=i>=TOTAL;
+      el.classList.remove('attention');
+      el.classList.toggle('on',i<=qi);
+    });
+  }
+  async function pick(i) {
+    if(picking || !panel.classList.contains('open') || !items[i])return;
+    picking=true; var run=++epoch; clearTimeout(idle);idle=null;
+    active=i;spinTo(centerOffset(i,itemHeight()));list.classList.add('is-picking','is-transitioning');
+    await motion(items[i].firstElementChild,[{background:'rgba(255,255,255,.12)'},{background:'rgba(255,255,255,.32)'},{background:'rgba(255,255,255,.20)'}],{duration:350,easing:'ease-in-out'});
+    if(run!==epoch)return;
+    picked.push(i);if(qi===0)role=i;
+    var outgoing=items.slice();
+    await Promise.all([motion(qEl,[{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(16px)'}],{duration:340,fill:'forwards',easing:'ease-in'}),...outgoing.map(function(el,j){return motion(el,[{translate:'0 0',opacity:el.style.opacity},{translate:'-'+(panel.clientWidth+32)+'px 0',opacity:el.style.opacity}],{duration:430,delay:j*35,easing:'cubic-bezier(.55,0,.8,.4)',fill:'forwards'});})]);
+    if(run!==epoch)return;
+    if(qi<QUESTIONS.length){
+      qi++;buildQuestion();
+      var enter=motion(qEl,[{opacity:0,filter:'blur(16px)'},{opacity:1,filter:'blur(0px)'}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+      await Promise.all([enter,...items.map(function(el,j){return motion(el,[{translate:(panel.clientWidth+32)+'px 0',opacity:el.style.opacity},{translate:'0 0',opacity:el.style.opacity}],{duration:680,delay:j*65,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});})]);
+      if(run!==epoch)return;resetQuestionMotion();list.classList.remove('is-transitioning');picking=false;
+    }else{showResult();picking=false;}
   }
 
   // ==== ФИНАЛ: МЭТЧ ====
@@ -4170,40 +4330,39 @@ switchTab('websites');
     return 'Ну, попробовать всегда можно.';
   }
 
-  var summaryText = '';
-  function buildSummary(p) {
-    var lines = [];
-    lines.push('Мэтч ' + p + '% — квиз на портфолио');
-    if (who) lines.push('Кто: ' + who);
-    lines.push('Роль: ' + ROLES[picked[0]].t);
-    for (var i = 0; i < QUESTIONS.length; i++) {
-      lines.push(QUESTIONS[i].q + ' → ' + QUESTIONS[i].options[picked[i + 1]].t);
-    }
-    summaryText = lines.join('\n');
-  }
-
   function showResult() {
     var p = matchPercent();
-    document.getElementById('quizMatchPct').textContent = p + '%';
-    document.getElementById('quizDoneTitle').textContent = matchPhrase(p);
-    buildSummary(p);
+    rollPercent(document.getElementById('quizMatchPct'),lastPct,p);
+    document.getElementById('quizDoneTitle').textContent = matchPhrase(p).toLocaleUpperCase('ru-RU');
+    contactForm.hidden = p < MATCH_MIN;
+    doneSub.textContent = p >= MATCH_MIN ? 'Оставьте свой Telegram — я получу результат и ваши ответы.' : 'Спасибо за ответы. Пока наши ожидания не вполне совпадают.';
     showScreen('done');
   }
-
-  contactForm.addEventListener('submit', function (e) {
+  function normalizeTelegram(value){
+    var user=String(value||'').trim().replace(/^(?:https?:\/\/)?(?:www\.)?t\.me\//i,'').replace(/\/$/,'').replace(/^@/,'');
+    return /^[A-Za-z0-9_]{3,32}$/.test(user)?'@'+user:null;
+  }
+  contactForm.addEventListener('submit', async function (e) {
     e.preventDefault();
-    var contact = contactInput.value.trim();
-    if (!contact) return;
-    // Заявка собирается в текст и копируется в буфер, затем открывается Telegram.
-    // Чтобы заявки приходили автоматически, подключите Worker (см. worker/README.md)
-    // и отправляйте summaryText + contact туда fetch'ем.
-    var text = summaryText + '\nКонтакт: ' + contact;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).catch(function () {});
+    if(sending || picked.length!==TOTAL || matchPercent()<MATCH_MIN)return;
+    var contact=normalizeTelegram(contactInput.value);
+    if(!contact){formStatus.textContent='Укажите Telegram в формате @username.';contactInput.focus();return;}
+    var run=++submitRun;
+    var controller=new AbortController();sendController=controller;sending=true;
+    sendButton.disabled=true;sendButton.textContent='Отправляем…';formStatus.textContent='';
+    var timer=setTimeout(function(){controller.abort();},15000);
+    try{
+      var response=await fetch(MATCH_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({telegram:contact,answers:picked.slice()}),signal:controller.signal});
+      var result=await response.json().catch(function(){return {};});
+      if(run!==submitRun)return;
+      if(!response.ok || result.ok!==true)throw new Error('delivery');
+      contactForm.hidden=true;sentEl.hidden=false;
+    }catch(error){
+      if(run===submitRun)formStatus.textContent='Не удалось отправить мэтч. Попробуйте ещё раз.';
+    }finally{
+      clearTimeout(timer);
+      if(run===submitRun){sending=false;sendController=null;sendButton.disabled=false;sendButton.textContent='Отправить мэтч';}
     }
-    window.open('https://t.me/kooodiii', '_blank', 'noopener');
-    contactForm.hidden = true;
-    sentEl.hidden = false;
   });
 })();
 </script>
