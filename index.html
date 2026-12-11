@@ -88,7 +88,7 @@ touch-action: manipulation;
 .cursor-follower{display:none}
 }
 .cta-container{width:100%;max-width:800px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 clamp(20px,5vw,80px)}
-.cta-button{background:#e74c3c;color:#fff;border:none;padding:0;font-size:20px;font-weight:400;line-height:1.2;letter-spacing:0;border-radius:50px;cursor:pointer;display:inline-flex;align-items:center;gap:16px;min-width:min(274px,100%);height:76px;justify-content:flex-start;padding-left:40px;padding-right:20px;white-space:nowrap;transition:background .2s ease;font-family:'ONY One',sans-serif;touch-action:manipulation}
+.cta-button{background:#F9393B;color:#fff;border:none;padding:0;font-size:20px;font-weight:400;line-height:1.2;letter-spacing:0;border-radius:50px;cursor:pointer;display:inline-flex;align-items:center;gap:16px;min-width:min(274px,100%);height:76px;justify-content:flex-start;padding-left:40px;padding-right:20px;white-space:nowrap;transition:background .2s ease;font-family:'ONY One',sans-serif;touch-action:manipulation}
 .cta-arrow{width:36px;height:36px;flex-shrink:0}
 .tagline{font-size:18px;line-height:1.2;color:#333;margin-top:48px;max-width:600px;margin-left:auto;margin-right:auto}
 .highlight{color:#e74c3c;font-weight:inherit}
@@ -350,7 +350,8 @@ z-index: 1;
 .experience-gallery{width:100vw;position:relative;left:50%;transform:translateX(-50%);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .experience-gallery-track{display:flex;gap:16px;width:max-content;animation:expGalleryScroll 32s linear infinite}
 @keyframes expGalleryScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.experience-gallery-item{width:320px;height:512px;background:#e5e5e5;flex-shrink:0}
+.experience-gallery-item{width:320px;height:512px;background:#e5e5e5;flex-shrink:0;overflow:hidden}
+.experience-gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
 
 
 /* плавающий таб-бар с тремя категориями, виден пока секция «Опыт работы» на экране —
@@ -470,7 +471,7 @@ z-index: 1;
 /* === ХОВЕРЫ ТОЛЬКО ДЛЯ УСТРОЙСТВ С МЫШЬЮ === */
 @media (hover:hover) and (pointer:fine){
 .word:hover{color:rgba(0,0,0,.2)}
-.cta-button:hover{background:#d33a2c}
+.cta-button:hover{background:#F9393B;opacity:.86}
 .tab-item:hover:not(.active){color:#333 !important}
 .telegram-btn:hover{background:#2299cc}
 #pixel-grid{cursor:none}
@@ -727,25 +728,21 @@ touch-action: none;
 .mm-cur[data-who="you"] span.n{left:30px;background:#f0561a;color:#000}
 </style>
 <style>
-/* === GOO-STRIP: красная плашка внизу страницы ===
-   Фразы плавятся одна в другую: обе размываются в противоположные
-   стороны, а жёсткий порог альфы (#gooMelt) склеивает размытие в
-   одну «жидкую» форму. Порог включён только на время плавления. */
-.goo-strip{
-  position:fixed;left:0;bottom:0;width:100%;height:52px;
-  background:#f5322b;overflow:hidden;cursor:pointer;z-index:50;
-  user-select:none;-webkit-user-select:none;
-}
-.goo-strip.melting{filter:url(#gooMelt)}
-.goo-w{
-  position:absolute;inset:0;display:grid;place-items:center;
-  white-space:nowrap;will-change:filter,opacity;
-  color:#fff;font-family:'ONY One',sans-serif;font-weight:500;
-  font-size:20px;line-height:1;letter-spacing:0;text-transform:uppercase;
-}
-</style>
 
-<style>
+/* Floating Match capsule — compact at rest, expands to the left on hover. */
+ .goo-strip{--match-width:140px;--match-h:36px;position:fixed;right:0;bottom:0;left:auto;top:auto;width:var(--match-width);height:var(--match-h);padding:0;box-sizing:border-box;display:block;border:1px solid #000;border-radius:0;background:#000;overflow:hidden;cursor:pointer;z-index:50;user-select:none;-webkit-user-select:none;color:#fff;-webkit-tap-highlight-color:transparent;isolation:isolate;box-shadow:none}
+.goo-strip:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.match-ticker{display:none}
+.match-cta-face{position:relative;width:100%;height:100%;display:block;isolation:isolate;border-radius:inherit;overflow:hidden;background:#000;color:#fff}
+.match-cta-label{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;z-index:1;pointer-events:none;color:#fff;font:400 39px/1 'ONY Track Moscow',sans-serif;letter-spacing:0}
+.match-loop{display:flex;flex:none;width:max-content;align-items:center;white-space:nowrap;will-change:transform;animation:match-loop 10.5s linear infinite}
+.match-loop span{display:inline-flex;flex:none;align-items:center;gap:8px;padding-right:8px}
+.match-loop b{font-weight:400}
+@keyframes match-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.match-thieves{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none}
+
+@media(prefers-reduced-motion:reduce){.match-loop{animation:none}}
+
 /* === QUIZ-PANEL: боковая панель по клику на goo-strip ===
    Дизайн из Figma: градиент красный -> черный, белая типографика,
    белая круглая кнопка со стрелкой, тонкая белая рамка сверху слева. */
@@ -942,17 +939,70 @@ touch-action: none;
 .quiz-progress i,.quiz-progress i.attention{animation:none;background:#fff;opacity:.22;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
 .quiz-progress i.on{opacity:1}
 .quiz-pct .t-reel-col,.quiz-match-pct .t-reel-col{mask-image:none;-webkit-mask-image:none}
-.quiz-pct.is-rolling .t-reel-col,.quiz-match-pct.is-rolling .t-reel-col{mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.4) 9%,#000 25%,#000 75%,rgba(0,0,0,.4) 91%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.4) 9%,#000 25%,#000 75%,rgba(0,0,0,.4) 91%,transparent 100%)}
+@property --quiz-reel-clear{syntax:'<number>';inherits:false;initial-value:0}
+.quiz-pct.is-rolling .t-reel-col,.quiz-match-pct.is-rolling .t-reel-col{--quiz-reel-clear:0;mask-image:linear-gradient(to bottom,rgba(0,0,0,var(--quiz-reel-clear)) 0%,rgba(0,0,0,calc(.4 + .6 * var(--quiz-reel-clear))) 9%,#000 25%,#000 75%,rgba(0,0,0,calc(.4 + .6 * var(--quiz-reel-clear))) 91%,rgba(0,0,0,var(--quiz-reel-clear)) 100%);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,var(--quiz-reel-clear)) 0%,rgba(0,0,0,calc(.4 + .6 * var(--quiz-reel-clear))) 9%,#000 25%,#000 75%,rgba(0,0,0,calc(.4 + .6 * var(--quiz-reel-clear))) 91%,rgba(0,0,0,var(--quiz-reel-clear)) 100%)}
 .quiz-done-title{text-transform:uppercase}
 @media(max-height:720px){.quiz-static-header{padding-top:22px}}
 @media(max-width:380px){.quiz-static-header{padding-left:20px;padding-right:20px}}
 @media(prefers-reduced-motion:reduce){.quiz-progress i,.quiz-progress i.attention{transition:none}}
 </style>
+<style>
+/* Figma 341:139 — 131×78 outer / 129×76 inner. */
+#gooStrip{width:131px;height:78px;right:20px;bottom:20px;padding:1px;border:0;border-radius:82px;background:#ea3637;z-index:61;transition:opacity .2s ease,visibility .2s ease}
+#gooStrip .match-cta-face{width:129px;height:76px;border-radius:58px;background:#fff;color:#000}
+#gooStrip .match-cta-label{font:400 48px/1 'ONY Track Moscow',sans-serif;color:#000;align-items:center;padding-top:0}
+#gooStrip .match-loop{animation-duration:12s;transform:translateX(-102px);position:relative;top:var(--match-text-optical-y,-3px)}
+#gooStrip .match-loop span{gap:16px;padding-right:16px}
+@keyframes match-loop{from{transform:translateX(-102px)}to{transform:translateX(calc(-50% - 102px))}}
+#gooStrip .match-thieves{overflow:hidden}
+#gooStrip{transition:opacity .44s ease,transform .48s cubic-bezier(.22,.75,.30,1),visibility 0s;transform:translateY(0);will-change:transform,opacity}
+#gooStrip.reveal-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(100px);transition:opacity .44s ease,transform .48s cubic-bezier(.22,.75,.30,1),visibility 0s linear .48s}
+@media(prefers-reduced-motion:reduce){#gooStrip,#gooStrip.reveal-hidden{transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){#gooStrip .match-loop{animation:none}}
+</style>
+
+<style id="match-liquid-glass-style">
+/* Glass uses real backdrop pixels; text and mascot sit on top, undistorted. */
+#gooStrip{padding:1px;border:1px solid #ea3637;background:rgba(255,255,255,.16);box-shadow:0 4px 15px rgba(0,0,0,.13),inset 0 1px 2px rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(1.12);backdrop-filter:saturate(1.12);padding:0;}
+#gooStrip .match-cta-face{background:transparent;}
+#gooStrip .match-cta-face::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.64),rgba(255,255,255,.08) 30%,rgba(255,255,255,.02) 66%,rgba(255,255,255,.28));box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 2px rgba(255,255,255,.4);}
+@supports (backdrop-filter:url("#matchGlassRefraction")){
+#gooStrip{backdrop-filter:url("#matchGlassRefraction") saturate(1.12);}
+}
+@media (prefers-reduced-transparency:reduce){#gooStrip{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;}}
+
+/* While the experience scene fades, sample the same scroll-driven grayscale.
+   The solid scene tint prevents the white glass highlight from remaining visible. */
+#gooStrip.match-scene-fade{background:rgb(var(--match-scene-gray,255) var(--match-scene-gray,255) var(--match-scene-gray,255));box-shadow:0 4px 15px rgba(0,0,0,.13)}
+#gooStrip.match-scene-fade .match-cta-face::before{opacity:0}
+</style>
+
+
+<style id="match-diagonal-hover">
+/* Glass settings: refraction 78, depth 100, dispersion 100, frost 0, splay 100. */
+#gooStrip .match-cta-face{isolation:isolate;overflow:hidden}
+#gooStrip .match-thieves{transform:translateY(0);transition:transform .25s cubic-bezier(.45,0,.3,1);will-change:transform}
+#gooStrip .match-hover-fill{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#F9393B;pointer-events:none;clip-path:polygon(0 -3%,100% -30%,100% -30%,0 -3%);transition:clip-path .39s cubic-bezier(.45,0,.25,1);will-change:clip-path}
+#gooStrip .match-hover-go{display:block;color:#fff;font:400 64px/.9 'ONY Track Moscow',sans-serif;letter-spacing:0;position:relative;top:var(--match-go-optical-y,-3px);transform:translateY(85px);transition:transform .39s cubic-bezier(.45,0,.25,1);will-change:transform}
+#gooStrip:is(.match-hovering,:focus-visible) .match-hover-fill{clip-path:polygon(0 -3%,100% -30%,100% 101%,0 128%)}
+#gooStrip:is(.match-hovering,:focus-visible) .match-hover-go{transform:translateY(0)}
+#gooStrip:is(.match-hovering,:focus-visible) .match-thieves{transform:translateY(84px)}
+@media(prefers-reduced-motion:reduce){#gooStrip .match-hover-fill,#gooStrip .match-hover-go,#gooStrip .match-thieves{transition:none}}
+</style>
+
+
+<style id="match-visibility-refinement">
+#gooStrip.match-fade-in-place{transform:translateY(0);transition:opacity .28s ease,visibility 0s}
+#gooStrip.match-fade-in-place.reveal-hidden{opacity:0;transform:translateY(0);transition:opacity .28s ease,visibility 0s linear .28s}
+@media(prefers-reduced-motion:reduce){#gooStrip.match-fade-in-place,#gooStrip.match-fade-in-place.reveal-hidden{transition:none}}
+</style>
+<style>#gooStrip{z-index:58}body.match-modal-open{overflow:hidden}#quizPanel{overscroll-behavior:contain}#quizOverlay{touch-action:none}</style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="matchGlassRefraction" x="0" y="0" width="131" height="78" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIMAAABOCAIAAACMiTJbAAAJVUlEQVR4nO1d7W7rOg4cffi99333CfbaJPeHSImSncRJXNzjUw2MIgWKJvV0hhRF0UH++x8AAAQggAC2Fy+/PfuTAmKQgMtrgAG59Lr2F+onD2CAAiiCwk/dHIEig/AjIDDrJQwRQCBw7/zHIwT9GgJihERIBEcg/cjbXcmECJjABGIQNQ6YIQIRCCA3YSIUDoAQEAMkKh8pAgkSIQmcgHDZO2bwBb9FCLyBSK+qhsaBqCzuhSIIlUUATBnKR4IkcL5GJd9qggm0YTMauNBAygEz2DFxO3cKcDQESFR9SIJEpARJQIJkSAZ9x8fnTAhj2/SqaiACVUGIupMKAhYq7oBQ/mccGcWdCh8oV2UiARmSsWYgfviOHzJBq3EwmBL1HHCTQosQt2Aj6BcJThyx40NSZ1NFGZJByydv+DYTzFjXpobNS2EwpR0NdwnXBUpDT0alodgUEhBVGdWmZIUs4DfF8V7Epq2joanBR+nelDRfuo8veRSPCqHZFHY2VQKGKmMzMjbIAspvvNcbmthWbDsauKpBWtq6z5fuFas9QtAPXkIFQh82IiRoXpt6MngDL2841SkmRLCuWKsgqAvRVQpjpmSOdF8aCsoSrzgVQpdNKRPUBwwyPkj5OLPseM1EpWFbQdSb0j5En+DgzyclHH1Iz4cXRwvgjERGRgIzMoEXMIFOkPGaifXIlGhXzNjToPjzb/xJ+GwKzqbYyiEMiY2MTJAMZhBh4dc29SJir6sJYp+wuhDNLirInaPCM9hfpOLoF31gXX5LRGKI3ZxsL+gVGc80sbpMiSw88ONixo3KSl9BAJgs4GzKkRG58ZEZxFgKGY+zqYdMbNRMqdJQS3stOPNu4fZ7IP1qIyKKeVTUm5MdGbm8eFAUOWaCpJnSWFPaqQG/RAoPEMTCuFjhViCCKIgRSZAEWUCCRUCCbQEdRe8DJgTYNhMEaXjgqoahmnTPJdu1CNLCRggIhQZGimBBKrIQk4VgPfKog4i9kYYHMhq8KckuPk+g5FTSYriIfk0CTmBp4lgEqxx41KgJlrZ823oapF+4TRoGeDIKHyyIRkb1KCVj51EjE0rAYU1p0vAKezI0YAhSgtYJBRnIwNrLomOC5DhhFZ6x4SwGMkpapTsaZlD1q5dFFyc6U/J7Pvutt4nHqHlUkUWssnDRIgNZ8I8L3U0TJM2UuDelIWedOIOODDQ+IppNJWAzWTgmqJmSV8OwAzq5OAPd2BCX18a65drZ1GbRomPioLpnqwfU5duk4iSCll+VD/Q2ZcqoUCZYjlbRQ3Xvd6+l34WuvcvCG4hsL/oAHgUcgBqx67rBd2aw9e61ZGky8SYCik+NASNVZQg4AVUTviVg35kxBfEZWknKeVTwfABJsAJQJqR3pKNN0KmGD1EEUWlgzWtDbB5VfiaDrC/mebvYZOJT1NVb8MtvF8CLdDL2bRl9n5K++Pf+klujLbnFWnWcTQUjgwIyHndm/IV70f8qmiaqTZk4KBZ32rUE1EA9fekaVB30HhUshEAsThxIwQiYKdP3aIU+H8Dd1TOBowbWScNVEOvTMTLg2m0td+pbV2t9aZZdL0T1JXgyapOnrzuNBT5HwuTjG4ThrlYyrFWnIIMPKhnz1v8cwnBzrVDo9uyuO7w38QZspy6DjQLHRMAk5qcw5qIWjE0TFjcaB9LIOOydnjgJOfqmRWU7YpJBLXxrM3q/Lp+4BD4XbUsFd+aqMVHPBFQy9BdMMi7BoAaxsp54JuJuyRdcvjWt6Wu0olE94zMUNbgwIe2I69CoU7ecJr6CHSs5qO9xZYK1qzkCMRglNUhMDi6BlwKUgNIjULaF1J10F0lMFm4JXiuF9QjmxFuouzsy+JLtT3dMBNenFmM3H2GGiu/Rtj7dNfTQKBMAYtL2NG3LiZ1N+QA+8R6qFLwp1UkOBC4zt+rKrjQZRPSyQAvdsE6FifPoqtrOlKoaSkuNMcFA6dFMxoe0GK4GFWac+Ah101P0BFDjgK3BzCbQmTtVDlJrUgtADIgR7ErqUxYnIc6XOkdi8yXrQi5otdjkrtYAYk5V6h9zW/sttP4YlyaxUwMRcMAEa/dyOQDTlCFt0df4mHiKWl9qNEiLDUUN5TRpvZs7TUgZWeRaoyIiwJbXTnc6iZaw9jlroYHsQGlFd6Yor3rcRftnE8gFcHGFkCmLJ5AHNFRTKge3tq2zl+6cXUI7Bba5AK4JVF+ynWQcoosNPkL0plSO0HmMZ08zIzubSgCJrvskdh41ydhjoKEJoh6K2HQy07aO8XZkIkKPbpfDwyRICWzHu71HTTIG7GkQt3xTAgjbhnVtyWvFwYyCzFgEm2CzAxdsZIiAQ+NjklHhaWCXLNFODWXwwB4HczsCdLxEZlAGld+YkAQSESPE5bV1euRvxr7OWkM027qhTRNdjxtcj2fZJOjglXKVsRPFnWKy97PNDMGvzm7bdjSPsYG5o6HMy6KjG44n850y2TyiMpsogxlSaIjtKhsYzaZ+FR+yiw1HCSs5NRz6UsGzmWcLWaGqzMXJqruYejL6bgRV3l9Myb7Cutty4B0NZY7fE7yYA7j8r58Zke30kSOjrDjYxXD4yPHXUOKaM4b4PKyi28l2Z0rPacCZ2ZgLu8FCBM5tEGedOu8bEjCE8b+LiTE4+y0H6mjQnHVVQbxMMV8zEYDF5p7ygsyOiaRj78oA20IGDsXRt3r+4Ynv+PFcfftg/SydI3XhwcYdnzkNdGqGcgCWDbxAqE2Ulzrzv4wPtuE5HHpx2EzPu4rDGmTGjehKgLgl9C5TWtez/3ZvzBXPNpt5ICNVPmLnVHAJ1X0XgG3T7ekm6OG64UmmtMd7s/bTP1g2SE8GLGYoH/ZUH1jPzhg57oMuKqDn4FFssEyJ3nzs0NvPn4iEZW1klHqhPoDBAnh5pA+bOOrSL9zIpnw38ePOjH2hW8tK77/hh89kSQSJR8o4sqn7FkUO28XGPR+XsG7b21Ko+Pw5RYGQ1/aIHq+Mwab8Zt9dAkbdsR/XbkNdz5sSffWnffvsrkhI/xgffp0RtVxYM6jbbfaNW299V4AP0UQXPIvumufZBUZckULLa5tN+UUfbhIkCny+xEfbPgS+7qD0lc94DEDcIGWomikjRLe/hNscUqpHgOp+g7jSHtuTVi/EDz73NMIODQSEaMddb8IEfLgugsAl9vEQ/wcUMVcQYCFicgAAAABJRU5ErkJggg==" x="0" y="0" width="131" height="78" preserveAspectRatio="none" result="lensMap"/><feDisplacementMap in="SourceGraphic" in2="lensMap" scale="37" xChannelSelector="R" yChannelSelector="G" result="redWarp"/><feColorMatrix in="redWarp" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="redChannel"/><feDisplacementMap in="SourceGraphic" in2="lensMap" scale="43" xChannelSelector="R" yChannelSelector="G" result="greenWarp"/><feColorMatrix in="greenWarp" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="greenChannel"/><feDisplacementMap in="SourceGraphic" in2="lensMap" scale="49" xChannelSelector="R" yChannelSelector="G" result="blueWarp"/><feColorMatrix in="blueWarp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blueChannel"/><feBlend in="redChannel" in2="greenChannel" mode="screen" result="rg"/><feBlend in="rg" in2="blueChannel" mode="screen"/></filter></defs></svg>
 <div class="hero-container">
 <div class="header-section">
-<img class="hero-mark" src="files/hero-mark.png" alt="" />
+<svg class="hero-mark" id="heroCharacter" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="overflow:hidden"><rect width="64" height="64" fill="#F9393B"/></svg>
 <div class="logo-wrapper">
 <img class="portfolio-logo" src="https://raw.githubusercontent.com/kolpakovdmitriy9/newbring.github.io/363a26cc3be7802444e16917935d498c46c70b68/lovelllas.hyperesources/portfelix.svg" alt="Портфеликс" />
 </div>
@@ -1191,18 +1241,17 @@ touch-action: none;
   </div>
 </div>
 
-<!-- === GOO-STRIP: красная плашка внизу страницы, фразы плавятся одна в другую === -->
+<!-- === GOO-STRIP: красная плашка вверху страницы, фразы плавятся одна в другую === -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="gooMelt"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter>
 </svg>
-<div class="goo-strip" id="gooStrip" role="status" aria-label="IT'S A MATCH?">
-  <span class="goo-w" id="gooA" aria-hidden="true"></span>
-  <span class="goo-w" id="gooB" aria-hidden="true"></span>
-</div>
+
 
 <!-- === QUIZ-PANEL: выезжает справа по клику на goo-strip === -->
 <div class="quiz-overlay" id="quizOverlay"></div>
-<aside class="quiz-panel" id="quizPanel" aria-hidden="true">
+<button type="button" class="goo-strip reveal-hidden" id="gooStrip" aria-label="Проверим мэтч? — пройти тест" aria-controls="quizPanel" aria-haspopup="dialog"><span class="match-cta-face" id="matchCtaFace"><span class="match-cta-label" aria-hidden="true"><span class="match-loop"><span><b>ПРОВЕРИМ МЭТЧ?</b><b>ПРОВЕРИМ МЭТЧ?</b><b>ПРОВЕРИМ МЭТЧ?</b></span><span><b>ПРОВЕРИМ МЭТЧ?</b><b>ПРОВЕРИМ МЭТЧ?</b><b>ПРОВЕРИМ МЭТЧ?</b></span></span></span><svg class="match-thieves" id="matchThieves" aria-hidden="true"></svg><span class="match-hover-fill" aria-hidden="true"><span class="match-hover-go">GO</span></span></span></button>
+<aside class="quiz-panel" id="quizPanel" role="dialog" aria-modal="true" aria-label="Проверим мэтч" aria-hidden="true" inert>
+  <button type="button" id="quizPanelClose" aria-label="Закрыть квиз" style="position:absolute;top:24px;right:24px;z-index:10;background:transparent;border:0;color:white;cursor:pointer;width:40px;height:40px;font-size:30px;line-height:1">×</button>
   <!-- стартовый экран -->
   <div class="quiz-static-header" id="quizStaticHeader">
     <div class="quiz-logo-box" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.3066 64.0001L14.4434 66.0001L51.4414 68.0001L51.623 64.0001H14.3066ZM0 6.10352e-05V64.0001H14.3066L13.0283 45.3702C10.7332 46.1467 8.95488 48.2313 6.57715 47.0342C4.56705 46.0222 3.21307 44.7423 3.02051 42.5001C2.80092 39.9425 4.35764 38.145 6.67188 37.0342C8.93386 35.9486 10.5426 37.867 12.5879 38.9493L10.9434 15.0001L28.1777 15.6768C27.274 14.0053 26.1563 12.512 27.084 10.6251C28.0769 8.60557 29.3438 7.23932 31.584 7.02545C34.1393 6.7815 35.9513 8.32155 37.084 10.6251C38.0825 12.6558 36.6345 14.1798 35.5605 15.9669L53.7695 16.6827L52.7725 38.6612C54.6611 37.5804 56.2261 35.9588 58.3438 37.0001C60.6472 38.1328 62.1873 39.9447 61.9434 42.5001C61.7295 44.7402 60.3632 46.0072 58.3438 47.0001C56.1512 48.0779 54.4896 46.3963 52.4629 45.4952L51.623 64.0001H64V6.10352e-05H0Z" fill="white"/></svg></div>
@@ -1540,11 +1589,21 @@ document.addEventListener('DOMContentLoaded', () => {
       apply();
     })();
 
-    // бесконечная лента-галерея — серые заглушки, дублируем контент для бесшовной прокрутки
+    // бесконечная лента-галерея работ — порядок как в макете Frame 2136140052, дублируем контент для бесшовной прокрутки
     const galleryTrack = document.getElementById('expGalleryTrack');
     const galleryEl = document.querySelector('.experience-gallery');
     if (galleryTrack){
-      const items = Array.from({ length: 10 }, function(){ return '<div class="experience-gallery-item"></div>'; }).join('');
+      const WORKS = [
+        ['files/img/works/work-01-avto.png',       'Автодилер — сайт автосалона'],
+        ['files/img/works/work-02-phoenix.png',    'Phoenix Property Group — логистическая недвижимость'],
+        ['files/img/works/work-03-kotbankrot.png', 'Котбанкрот — банкротство и реструктуризация'],
+        ['files/img/works/work-04-eurovpn.png',    'EuroVPN — сервис VPN'],
+        ['files/img/works/work-05-sges.png',       'СГЭС — теплоэнергетика Сургута'],
+        ['files/img/works/work-06-moskva.png',     'Продвигаем Москву — туризм и гостеприимство'],
+        ['files/img/works/work-07-hashdesk.png',   'Hashdesk — продажа и обслуживание онлайн-касс'],
+        ['files/img/works/work-08-tallinn.png',    'Kraus Kinnisvara — жилой дом в Таллинне']
+      ];
+      const items = WORKS.map(function(w){ return '<div class="experience-gallery-item"><img src="' + w[0] + '" alt="' + w[1] + '" loading="lazy" decoding="async"></div>'; }).join('');
       galleryTrack.innerHTML = items + items;
     }
     // наведение курсора на ленту — плавно тормозим до полной остановки (а не мгновенно
@@ -1965,6 +2024,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const dark = ease((p - .06) / .3), m = ease((p - .12) / .38), df = clamp((p - .52) / .26, 0, 1), cu = ease((p - .82) / .14);
       const v = Math.round(255 * (1 - dark)), bg = 'rgb(' + v + ',' + v + ',' + v + ')', fg = 'rgb(' + (255 - v) + ',' + (255 - v) + ',' + (255 - v) + ')';
       stick.style.background = bg; title.style.color = fg; sub.style.color = fg; lbl.style.opacity = dark;
+      const matchButton=document.getElementById('gooStrip'); if(matchButton)matchButton.style.setProperty('--match-scene-gray',String(v));
       circ.forEach(function(el){ el.style.pointerEvents = p > .85 ? 'auto' : 'none'; });     // логотипы ловят мышь только когда стали точками числа; иначе невидимые круги закрывают страницу
       title.style.opacity = sub.style.opacity = '';   // заголовок остаётся целиком; под змейкой он темнеет только вокруг неё (тень рисуется на её слое)
       title.style.top = (oy + lerp(403, 458, m) * k) + 'px'; sub.style.top = (oy + lerp(571, 626, m) * k) + 'px';
@@ -2411,15 +2471,19 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       near = true;
-      const T = Math.max(0, wrap.getBoundingClientRect().top);          // блок ещё подъезжает снизу — гасим его сдвиг
+      const T = stick.getBoundingClientRect().top; // реальная система координат круга, без скачка при подмене
       const rowW = 3 * S - 2 * ov, sx = function(i){ return cx - rowW / 2 + i * (S - ov) + S / 2; };
       const f1 = { x: sx(0) }, f2 = { x: sx(1) }, f3 = { x: sx(2) }, C = f2;
       const mv = ease(c01((E - .10) / .20)), g = ease(c01((E - .16) / .24)), TL0 = .40, TL = .24;
       const pL = ease(c01((E - TL0) / TL)), pB = ease(c01((E - .50) / .26)), pA = ease(c01((E - .62) / .26));
       const sB = lerp(C.x, f3.x, ease(c01((.50 - TL0) / TL)));          // где видео в тот момент, когда из-под него выезжает Пятёрочка
-      const vReady = vid.readyState > 1 && vid.currentTime > 0; if (E <= .001) swapL = false; else if (!swapL && vReady) swapL = true; const swap = swapL; dIcon.style.visibility = swap ? 'hidden' : '';
+      // Пока число уходит (E <= .10), оставляем оригинальный круг на месте.
+      // Подменяем его только в начале самостоятельного движения, в том же центре и размере.
+      const vReady = vid.readyState > 1 && vid.currentTime > 0;
+      if (E <= .10) swapL = false; else if (!swapL && vReady) swapL = true;
+      const swap = swapL; dIcon.style.visibility = swap ? 'hidden' : '';
       const s0 = dIcon.getBoundingClientRect();
-      const ax = lerp(s0.left + s0.width / 2, C.x, mv), ay = lerp(s0.top + s0.height / 2, sy0, mv), w = lerp(s0.width, S, g);
+      const ax = lerp(s0.left + s0.width / 2 - stick.getBoundingClientRect().left, C.x, mv), ay = lerp(s0.top + s0.height / 2, sy0, mv), w = lerp(s0.width, S, g);
       stick.style.overflow = 'visible'; stick.style.background = 'transparent';
       const fade = function(e0, d){ return ease(c01((E - e0) / (d * .62))); };
       const put = function(el, x, y, size, o, z){
@@ -3677,7 +3741,9 @@ switchTab('websites');
 
       const el = slides[i];
       el.style.opacity   = o.toFixed(3);
-      el.style.transform = 'translate3d(0,' + (-Math.sign(d) * (1 - o) * 34).toFixed(1) + 'px,0) scale(' + (0.94 + 0.06 * o).toFixed(3) + ')';
+      // Последний видеокруг не наследует смещение и масштаб всего слайда.
+      // На входе движение остаётся только у числа и описания; на выходе ими управляет trFrame.
+      el.style.transform = i === N - 1 ? 'none' : 'translate3d(0,' + (-Math.sign(d) * (1 - o) * 34).toFixed(1) + 'px,0) scale(' + (0.94 + 0.06 * o).toFixed(3) + ')';
       el.style.visibility    = o < 0.005 ? 'hidden' : 'visible';
       el.style.pointerEvents = o > 0.6 ? 'auto' : 'none';
 
@@ -3882,67 +3948,48 @@ switchTab('websites');
 })();
 </script>
 
-<!-- === GOO-STRIP: фразы меняются по кругу с эффектом плавления === -->
 <script>
-(function () {
-  var box = document.getElementById('gooStrip');
-  var A = document.getElementById('gooA');
-  var B = document.getElementById('gooB');
-  if (!box || !A || !B) return;
-
-  // === ФРАЗЫ: редактируй этот список, они идут по кругу ===
-  var WORDS = ["IT'S A MATCH?", "ДАВАЙТЕ ОБСУДИМ", "НАПИШИТЕ МНЕ"];
-  var MELT = 1.05;   // секунд на плавление
-  var HOLD = 1.8;    // секунд показа фразы
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var cur = 0, nxt = 0, t = 0, melting = false, hold = HOLD, last = 0;
-  A.textContent = WORDS[0];
-
-  function go(i) {
-    if (melting || i === cur) return;
-    nxt = i; t = 0; melting = true;
-    A.textContent = WORDS[cur];
-    B.textContent = WORDS[nxt];
-    if (!reduce) box.classList.add('melting');
-    box.setAttribute('aria-label', WORDS[nxt]);
-  }
-  box.addEventListener('click', function () { go((cur + 1) % WORDS.length); });
-
-  // === QUIZ-PANEL: клик по плашке открывает боковую панель ===
-  // (автосмена фраз при этом продолжается сама по себе)
-
-  // Размытие стремится к нулю по мере «прибытия» слова, альфа поднимается рано
-  function look(el, f) {
-    el.style.filter = f >= 1 ? 'none' : 'blur(' + Math.min(8 / f - 8, 100).toFixed(2) + 'px)';
-    el.style.opacity = Math.pow(f, 0.4).toFixed(3);
-  }
-  function ease(x) { return x * x * (3 - 2 * x); }
-
-  function frame(now) {
-    var dt = last ? Math.min((now - last) / 1000, 1 / 30) : 0;
-    last = now;
-    if (melting) {
-      t += dt / MELT;
-      if (t >= 1) {
-        cur = nxt; melting = false; hold = HOLD;
-        A.textContent = WORDS[cur]; B.textContent = '';
-        box.classList.remove('melting');
-      }
-    } else if ((hold -= dt) <= 0) {
-      go((cur + 1) % WORDS.length);
-    }
-    if (melting) {
-      var f = ease(Math.max(0, Math.min(1, t)));
-      look(A, 1 - f);
-      look(B, f);
-    } else {
-      look(A, 1);
-      B.style.opacity = 0;
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
+// Original Keyshape vector animation, embedded locally (no external player required).
+(function(){
+ const data={"v":"5.10.0","meta":{"g":"Keyshape Lottie plugin v1.9.2"},"fr":30,"ip":0,"op":375,"w":64,"h":64,"ddd":0,"assets":[],"layers":[{"ind":1,"nm":"clip0_69_1627","ks":{"p":{"a":0,"k":[32,33.25]},"a":{"a":0,"k":[32,33.25,0]},"s":{"a":0,"k":[100,100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}},"ao":0,"ip":0,"op":375,"st":0,"bm":0,"sr":1,"ty":4,"shapes":[{"ty":"gr","it":[{"d":1,"ty":"rc","s":{"a":0,"k":[64,64]},"p":{"a":0,"k":[32,32]},"r":{"a":0,"k":0}},{"ty":"fl","c":{"a":0,"k":[1,1,1,1]},"hd":false,"o":{"a":0,"k":100},"r":1},{"ty":"tr","p":{"a":0,"k":[32,32]},"a":{"a":0,"k":[32,32]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100},"sk":{"a":0,"k":0},"sa":{"a":0,"k":0}}],"nm":"Object","hd":false}],"ln":"clip0_69_1627","td":1},{"ind":1,"nm":"Layer 1","ks":{"p":{"a":0,"k":[32,33.25]},"a":{"a":0,"k":[32,33.25,0]},"s":{"a":0,"k":[100,100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}},"ao":0,"ip":0,"op":375,"st":0,"bm":0,"sr":1,"ty":4,"shapes":[{"ty":"gr","it":[{"ty":"gr","it":[{"ty":"sh","d":1,"ks":{"a":1,"k":[{"i":{"x":[0.682],"y":[0.729]},"o":{"x":[0.36],"y":[0.4]},"t":0,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[20.494,28.541],[15.494,28.541],[12.494,14.541],[12.494,14.541],[18.494,15.541],[18.494,15.541],[20.494,28.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[23.156,28.985],[17.712,28.985],[17.374,15.872],[17.374,15.872],[23.374,15.541],[23.374,15.541],[23.156,28.985]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":1,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[23.156,28.985],[17.712,28.985],[17.374,15.872],[17.374,15.872],[23.374,15.541],[23.374,15.541],[23.156,28.985]],"c":true}],"e":[{"i":[[0,0],[3.364,1.495],[-0.943,2.828],[0,0],[-6,0],[-0.417,-3.582],[0,0]],"o":[[0,0],[-4.5,-2],[1.5,-4.5],[0,0],[3.359,0],[0.421,3.621],[0,0]],"v":[[24.494,36.541],[13.494,35.541],[9.494,27.541],[16.494,24.541],[19.494,17.541],[26.494,25.79],[24.494,36.541]],"c":true}]},{"t":8}],"hd":false}},{"ty":"fl","c":{"a":0,"k":[0.976,0.224,0.231,1]},"hd":false,"o":{"a":0,"k":100},"r":2},{"ty":"tr","p":{"a":0,"k":[23.84,20.93]},"a":{"a":0,"k":[21.639,25.79]},"s":{"a":1,"k":[{"t":0,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[120,120]},{"t":8,"s":[120,120],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":15,"s":[100,100],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[100,100]},{"t":23,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[120,120]},{"t":31,"s":[120,120],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":39,"s":[100,100],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[100,100]},{"t":47,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[120,120]},{"t":55,"s":[120,120],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":63,"s":[100,100]}]},"r":{"a":0,"k":0},"o":{"a":1,"k":[{"t":75,"s":[100],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[0]},{"t":76,"s":[0]}]},"sk":{"a":0,"k":0},"sa":{"a":0,"k":0}}],"nm":"arr2-2","ln":"arr2-2","hd":false},{"ty":"gr","it":[{"ty":"sh","d":1,"ks":{"a":1,"k":[{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":150,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[-0.001,0],[0,0],[0,0],[0,0],[0,0],[-0.001,0],[0,0]],"v":[[29.536,24.363],[22.937,26.622],[20.022,32.847],[13.742,18.732],[21.238,21.246],[29.536,24.363],[29.536,24.363]],"c":true}],"e":[{"i":[[0,0],[3,0.5],[0.5,2.557],[-3.5,2],[-2.304,-0.665],[-0.5,-1.5],[1.525,-2.365]],"o":[[-1.526,2.365],[-3,-0.5],[-0.5,-2.558],[3.5,-2],[2.304,0.665],[0.5,1.5],[0,0]],"v":[[27.908,27.847],[19.908,30.847],[13.908,25.79],[16.912,18.79],[24.912,16.79],[28.912,20.79],[27.908,27.847]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":164,"s":[{"i":[[0,0],[3,0.5],[0.5,2.557],[-3.5,2],[-2.304,-0.665],[-0.5,-1.5],[1.525,-2.365]],"o":[[-1.526,2.365],[-3,-0.5],[-0.5,-2.558],[3.5,-2],[2.304,0.665],[0.5,1.5],[0,0]],"v":[[27.908,27.847],[19.908,30.847],[13.908,25.79],[16.912,18.79],[24.912,16.79],[28.912,20.79],[27.908,27.847]],"c":true}],"e":[{"i":[[0,0],[3,0.5],[0.5,2.557],[-3.5,2],[-2.304,-0.665],[-0.5,-1.5],[1.525,-2.365]],"o":[[-1.526,2.365],[-3,-0.5],[-0.5,-2.558],[3.5,-2],[2.304,0.665],[0.5,1.5],[0,0]],"v":[[27.908,27.847],[19.908,30.847],[13.908,25.79],[16.912,18.79],[24.912,16.79],[28.912,20.79],[27.908,27.847]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":225,"s":[{"i":[[0,0],[3,0.5],[0.5,2.557],[-3.5,2],[-2.304,-0.665],[-0.5,-1.5],[1.525,-2.365]],"o":[[-1.526,2.365],[-3,-0.5],[-0.5,-2.558],[3.5,-2],[2.304,0.665],[0.5,1.5],[0,0]],"v":[[27.908,27.847],[19.908,30.847],[13.908,25.79],[16.912,18.79],[24.912,16.79],[28.912,20.79],[27.908,27.847]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,29.541],[18.494,31.541],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,29.541]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":245,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,29.541],[18.494,31.541],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,29.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,29.541],[18.494,31.541],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,29.541]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":255,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,29.541],[18.494,31.541],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,29.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,24.541],[17.494,25.79],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,24.541]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":261,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,24.541],[17.494,25.79],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,24.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,24.541],[17.494,25.79],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,24.541]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":271,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,24.541],[17.494,25.79],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,24.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,29.541],[18.494,31.541],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,29.541]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":285,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,29.541],[18.494,31.541],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,29.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,29.541],[18.494,31.541],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,29.541]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":300,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[25.494,29.541],[18.494,31.541],[16.494,18.541],[16.494,18.541],[26.494,16.541],[26.494,16.541],[25.494,29.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[20.494,28.541],[15.494,28.541],[12.494,14.541],[12.494,14.541],[18.494,15.541],[18.494,15.541],[20.494,28.541]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":309,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[20.494,28.541],[15.494,28.541],[12.494,14.541],[12.494,14.541],[18.494,15.541],[18.494,15.541],[20.494,28.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[20.494,28.541],[15.494,28.541],[12.494,14.541],[12.494,14.541],[18.494,15.541],[18.494,15.541],[20.494,28.541]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":314,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[20.494,28.541],[15.494,28.541],[12.494,14.541],[12.494,14.541],[18.494,15.541],[18.494,15.541],[20.494,28.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[26.494,29.541],[20.494,29.541],[23.494,17.541],[23.494,17.541],[29.494,15.541],[29.494,15.541],[26.494,29.541]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":323,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[26.494,29.541],[20.494,29.541],[23.494,17.541],[23.494,17.541],[29.494,15.541],[29.494,15.541],[26.494,29.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[26.494,29.541],[20.494,29.541],[23.494,17.541],[23.494,17.541],[29.494,15.541],[29.494,15.541],[26.494,29.541]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":328,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[26.494,29.541],[20.494,29.541],[23.494,17.541],[23.494,17.541],[29.494,15.541],[29.494,15.541],[26.494,29.541]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[20.494,28.541],[15.494,28.541],[12.494,14.541],[12.494,14.541],[18.494,15.541],[18.494,15.541],[20.494,28.541]],"c":true}]},{"t":337}],"hd":false}},{"ty":"fl","c":{"a":0,"k":[0.976,0.224,0.231,1]},"hd":false,"o":{"a":0,"k":100},"r":2},{"ty":"tr","p":{"a":1,"k":[{"t":75,"s":[35.4,28.7],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[38.722,24.711]},{"t":76,"s":[38.722,24.711],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[23.425,34.777]},{"t":93,"s":[23.425,34.777],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[23.425,20.663]},{"t":111,"s":[23.425,20.663],"i":{"x":[0.153,0.153],"y":[5.111,0.594]},"o":{"x":[0.921,0.921],"y":[8.35,0.145]},"e":[26.426,48.624]},{"t":125,"s":[26.426,48.624],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[26.426,48.624]},{"t":150,"s":[26.426,48.624],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[21.422,36.681]},{"t":164,"s":[21.422,36.681],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[24.26,35.812]},{"t":179,"s":[24.26,35.812],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[21.422,36.681]},{"t":194,"s":[21.422,36.681],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[21.422,36.681]},{"t":225,"s":[21.422,36.681],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[23.84,20.93]},{"t":237,"s":[23.84,20.93]}]},"a":{"a":0,"k":[21.639,25.79]},"s":{"a":1,"k":[{"t":75,"s":[20,20],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":76,"s":[100,100]}]},"r":{"a":1,"k":[{"t":76,"s":[-90],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[0]},{"t":97,"s":[0]}]},"o":{"a":1,"k":[{"t":75,"s":[0],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100]},{"t":76,"s":[100]}]},"sk":{"a":0,"k":0},"sa":{"a":0,"k":0}}],"nm":"arr2","ln":"arr2","hd":false},{"ty":"gr","it":[{"ty":"sh","d":1,"ks":{"a":1,"k":[{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":0,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[18.393,30.701],[12.755,32.753],[12.755,32.753],[6.087,20.282],[6.087,20.282],[12.067,19.169],[18.393,30.701]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[20.742,29.374],[15.521,31.274],[15.521,31.274],[10.673,18.613],[13.022,17.286],[16.349,16.667],[20.742,29.374]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":1,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[20.742,29.374],[15.521,31.274],[15.521,31.274],[10.673,18.613],[13.022,17.286],[16.349,16.667],[20.742,29.374]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0.625,3.628],[-6.365,-1.408],[0,0],[-3.271,-5.128]],"o":[[2.479,3.887],[0,0],[0,0],[-0.646,-3.746],[2.301,0.509],[0,0],[0,0]],"v":[[33.428,25.229],[20.445,36.339],[20.445,36.339],[15.146,27.627],[23.088,17.286],[25.482,23.864],[33.428,25.229]],"c":true}]},{"t":8}],"hd":false}},{"ty":"fl","c":{"a":0,"k":[0.976,0.224,0.231,1]},"hd":false,"o":{"a":0,"k":100},"r":2},{"ty":"tr","p":{"a":0,"k":[38.425,21.176]},"a":{"a":0,"k":[21.639,25.79]},"s":{"a":1,"k":[{"t":0,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[120,120]},{"t":8,"s":[120,120],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":15,"s":[100,100],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[100,100]},{"t":23,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[120,120]},{"t":31,"s":[120,120],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":39,"s":[100,100],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[100,100]},{"t":47,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[120,120]},{"t":55,"s":[120,120],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":63,"s":[100,100]}]},"r":{"a":0,"k":20},"o":{"a":1,"k":[{"t":75,"s":[100],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[0]},{"t":76,"s":[0]}]},"sk":{"a":0,"k":0},"sa":{"a":0,"k":0}}],"nm":"arr1-2","ln":"arr1-2","hd":false},{"ty":"gr","it":[{"ty":"sh","d":1,"ks":{"a":1,"k":[{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":150,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[-0.001,0],[0,0],[0,0],[0,0],[0,0],[-0.001,0],[0,0]],"v":[[29.536,24.363],[22.937,26.622],[20.022,32.847],[13.742,18.732],[21.238,21.246],[29.536,24.363],[29.536,24.363]],"c":true}],"e":[{"i":[[0,0],[3.403,0.309],[0.983,1.238],[-3.075,3.247],[0,0],[-1.314,-1.471],[1.286,-2.048]],"o":[[-1.286,2.048],[-3.403,-0.309],[-0.983,-1.239],[3.075,-3.247],[0,0],[1.313,1.471],[0,0]],"v":[[24.201,23.267],[16.255,27.749],[10.959,24.894],[11.041,16.35],[18.901,14.554],[24.37,17.884],[24.201,23.267]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":164,"s":[{"i":[[0,0],[3.403,0.309],[0.983,1.238],[-3.075,3.247],[0,0],[-1.314,-1.471],[1.286,-2.048]],"o":[[-1.286,2.048],[-3.403,-0.309],[-0.983,-1.239],[3.075,-3.247],[0,0],[1.313,1.471],[0,0]],"v":[[24.201,23.267],[16.255,27.749],[10.959,24.894],[11.041,16.35],[18.901,14.554],[24.37,17.884],[24.201,23.267]],"c":true}],"e":[{"i":[[0,0],[3.403,0.309],[0.983,1.238],[-3.075,3.247],[0,0],[-1.314,-1.471],[1.286,-2.048]],"o":[[-1.286,2.048],[-3.403,-0.309],[-0.983,-1.239],[3.075,-3.247],[0,0],[1.313,1.471],[0,0]],"v":[[24.201,23.267],[16.255,27.749],[10.959,24.894],[11.041,16.35],[18.901,14.554],[24.37,17.884],[24.201,23.267]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":225,"s":[{"i":[[0,0],[3.403,0.309],[0.983,1.238],[-3.075,3.247],[0,0],[-1.314,-1.471],[1.286,-2.048]],"o":[[-1.286,2.048],[-3.403,-0.309],[-0.983,-1.239],[3.075,-3.247],[0,0],[1.313,1.471],[0,0]],"v":[[24.201,23.267],[16.255,27.749],[10.959,24.894],[11.041,16.35],[18.901,14.554],[24.37,17.884],[24.201,23.267]],"c":true}],"e":[{"i":[[0,0],[0.029,0.003],[0.008,0.011],[-0.027,0.028],[0,0],[-0.011,-0.013],[0.011,-0.018]],"o":[[-0.011,0.018],[-0.029,-0.003],[-0.009,-0.011],[0.026,-0.029],[0,0],[0.012,0.012],[0,0]],"v":[[26.574,29.787],[18.967,29.405],[18.921,29.38],[13.922,18.467],[13.99,18.451],[23.099,17.292],[26.574,29.787]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":245,"s":[{"i":[[0,0],[0.029,0.003],[0.008,0.011],[-0.027,0.028],[0,0],[-0.011,-0.013],[0.011,-0.018]],"o":[[-0.011,0.018],[-0.029,-0.003],[-0.009,-0.011],[0.026,-0.029],[0,0],[0.012,0.012],[0,0]],"v":[[26.574,29.787],[18.967,29.405],[18.921,29.38],[13.922,18.467],[13.99,18.451],[23.099,17.292],[26.574,29.787]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,-0.001],[0,-0.001],[0,0],[0,0],[0,0],[0,0]],"v":[[26.595,29.845],[18.991,29.42],[18.991,29.42],[13.947,18.485],[13.947,18.485],[23.088,17.286],[26.595,29.845]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":255,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,-0.001],[0,-0.001],[0,0],[0,0],[0,0],[0,0]],"v":[[26.595,29.845],[18.991,29.42],[18.991,29.42],[13.947,18.485],[13.947,18.485],[23.088,17.286],[26.595,29.845]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[24.712,24.671],[16.683,26.003],[16.683,26.003],[13.947,18.485],[13.947,18.485],[23.088,17.286],[24.712,24.671]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":261,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[24.712,24.671],[16.683,26.003],[16.683,26.003],[13.947,18.485],[13.947,18.485],[23.088,17.286],[24.712,24.671]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[24.712,24.671],[16.683,26.003],[16.683,26.003],[13.947,18.485],[13.947,18.485],[23.088,17.286],[24.712,24.671]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":271,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[24.712,24.671],[16.683,26.003],[16.683,26.003],[13.947,18.485],[13.947,18.485],[23.088,17.286],[24.712,24.671]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,-0.001],[0,-0.001],[0,0],[0,0],[0,0],[0,0]],"v":[[26.595,29.845],[18.991,29.42],[18.991,29.42],[13.947,18.485],[13.947,18.485],[23.088,17.286],[26.595,29.845]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":285,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,-0.001],[0,-0.001],[0,0],[0,0],[0,0],[0,0]],"v":[[26.595,29.845],[18.991,29.42],[18.991,29.42],[13.947,18.485],[13.947,18.485],[23.088,17.286],[26.595,29.845]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,-0.001],[0,-0.001],[0,0],[0,0],[0,0],[0,0]],"v":[[26.595,29.845],[18.991,29.42],[18.991,29.42],[13.947,18.485],[13.947,18.485],[23.088,17.286],[26.595,29.845]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":300,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,-0.001],[0,-0.001],[0,0],[0,0],[0,0],[0,0]],"v":[[26.595,29.845],[18.991,29.42],[18.991,29.42],[13.947,18.485],[13.947,18.485],[23.088,17.286],[26.595,29.845]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[18.393,30.701],[12.755,32.753],[12.755,32.753],[6.087,20.282],[6.087,20.282],[12.067,19.169],[18.393,30.701]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":309,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[18.393,30.701],[12.755,32.753],[12.755,32.753],[6.087,20.282],[6.087,20.282],[12.067,19.169],[18.393,30.701]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[18.393,30.701],[12.755,32.753],[12.755,32.753],[6.087,20.282],[6.087,20.282],[12.067,19.169],[18.393,30.701]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":314,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[18.393,30.701],[12.755,32.753],[12.755,32.753],[6.087,20.282],[6.087,20.282],[12.067,19.169],[18.393,30.701]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,-0.001],[0,-0.001],[0,0],[0,0],[0,0],[0,0]],"v":[[23.689,27.709],[18.991,29.42],[18.991,29.42],[16.424,16.52],[21.72,13.528],[21.72,13.528],[23.689,27.709]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":323,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,-0.001],[0,-0.001],[0,0],[0,0],[0,0],[0,0]],"v":[[23.689,27.709],[18.991,29.42],[18.991,29.42],[16.424,16.52],[21.72,13.528],[21.72,13.528],[23.689,27.709]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,-0.001],[0,-0.001],[0,0],[0,0],[0,0],[0,0]],"v":[[23.689,27.709],[18.991,29.42],[18.991,29.42],[16.424,16.52],[21.72,13.528],[21.72,13.528],[23.689,27.709]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":328,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,-0.001],[0,-0.001],[0,0],[0,0],[0,0],[0,0]],"v":[[23.689,27.709],[18.991,29.42],[18.991,29.42],[16.424,16.52],[21.72,13.528],[21.72,13.528],[23.689,27.709]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[18.393,30.701],[12.755,32.753],[12.755,32.753],[6.087,20.282],[6.087,20.282],[12.067,19.169],[18.393,30.701]],"c":true}]},{"t":337}],"hd":false}},{"ty":"fl","c":{"a":0,"k":[0.976,0.224,0.231,1]},"hd":false,"o":{"a":0,"k":100},"r":2},{"ty":"tr","p":{"a":1,"k":[{"t":75,"s":[20.799,20.502],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[20.799,23.496]},{"t":76,"s":[20.799,23.496],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[37.2,45.969]},{"t":93,"s":[37.2,45.969],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[20.818,51.969]},{"t":111,"s":[20.818,51.969],"i":{"x":[0.286,0.286],"y":[0.476,0.774]},"o":{"x":[0.76,0.76],"y":[0.058,0.488]},"e":[38.425,21.176]},{"t":125,"s":[38.425,21.176],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[38.425,21.176]},{"t":164,"s":[38.425,21.176],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[33.795,19.105]},{"t":179,"s":[33.795,19.105],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[38.425,21.176]},{"t":194,"s":[38.425,21.176]}]},"a":{"a":0,"k":[21.639,25.79]},"s":{"a":1,"k":[{"t":75,"s":[20,20],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":76,"s":[100,100]}]},"r":{"a":1,"k":[{"t":76,"s":[180],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[20]},{"t":93,"s":[20]}]},"o":{"a":1,"k":[{"t":75,"s":[0],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100]},{"t":76,"s":[100]}]},"sk":{"a":0,"k":0},"sa":{"a":0,"k":0}}],"nm":"arr1","ln":"arr1","hd":false},{"ty":"gr","it":[{"ty":"sh","d":1,"ks":{"a":1,"k":[{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":0,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[9.922,10.894],[18.922,68],[45.922,68],[54.922,68],[48.922,18.894],[48.922,18.894],[9.922,10.894],[9.922,10.894]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[12.14,14.443],[14.486,68],[45.922,68],[50.93,68],[51.584,15.346],[51.584,15.346],[12.14,14.443],[12.14,14.443]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":1,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[12.14,14.443],[14.486,68],[45.922,68],[50.93,68],[51.584,15.346],[51.584,15.346],[12.14,14.443],[12.14,14.443]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[-7.724,12.563],[13.762,6.117],[0,0],[11.499,-3.5],[0,0]],"o":[[-32.791,9.98],[0,0],[0,0],[8.031,-13.062],[-8.536,-3.794],[0,0],[0,0],[0,0]],"v":[[17.501,11],[18.996,66.5],[32.995,66.5],[56,44.5],[50.502,9],[32.995,18.5],[17.501,11],[17.501,11]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":8,"s":[{"i":[[0,0],[0,0],[0,0],[-7.724,12.563],[13.762,6.117],[0,0],[11.499,-3.5],[0,0]],"o":[[-32.791,9.98],[0,0],[0,0],[8.031,-13.062],[-8.536,-3.794],[0,0],[0,0],[0,0]],"v":[[17.501,11],[18.996,66.5],[32.995,66.5],[56,44.5],[50.502,9],[32.995,18.5],[17.501,11],[17.501,11]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[-7.724,12.563],[13.762,6.117],[0,0],[11.499,-3.5],[0,0]],"o":[[-32.791,9.98],[0,0],[0,0],[8.031,-13.062],[-8.536,-3.794],[0,0],[0,0],[0,0]],"v":[[17.501,11],[18.996,66.5],[32.995,66.5],[56,44.5],[50.502,9],[32.995,18.5],[17.501,11],[17.501,11]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":75,"s":[{"i":[[0,0],[0,0],[0,0],[-7.724,12.563],[13.762,6.117],[0,0],[11.499,-3.5],[0,0]],"o":[[-32.791,9.98],[0,0],[0,0],[8.031,-13.062],[-8.536,-3.794],[0,0],[0,0],[0,0]],"v":[[17.501,11],[18.996,66.5],[32.995,66.5],[56,44.5],[50.502,9],[32.995,18.5],[17.501,11],[17.501,11]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[12,11],[9,66.5],[52.5,68],[55,43],[57.5,9],[35,10.5],[12,11],[12,11]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":87,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[12,11],[9,66.5],[52.5,68],[55,43],[57.5,9],[35,10.5],[12,11],[12,11]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[12,11],[9,66.5],[52.5,68],[55,43],[57.5,9],[35,10.5],[12,11],[12,11]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":150,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[12,11],[9,66.5],[52.5,68],[55,43],[57.5,9],[35,10.5],[12,11],[12,11]],"c":true}],"e":[{"i":[[0,0],[0,0],[-13.773,19.255],[0,0],[0,0],[5.234,1.287],[4.86,-0.134],[2.5,0]],"o":[[3,28.409],[0,0],[7.5,-10.485],[0,0],[0,0],[-5.234,-1.286],[-4.859,0.135],[0,0]],"v":[[15.922,9],[4.922,68],[44.922,47.894],[54.922,21.894],[57.922,15.894],[44.922,9.894],[27.922,7.894],[15.922,9]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":164,"s":[{"i":[[0,0],[0,0],[-13.773,19.255],[0,0],[0,0],[5.234,1.287],[4.86,-0.134],[2.5,0]],"o":[[3,28.409],[0,0],[7.5,-10.485],[0,0],[0,0],[-5.234,-1.286],[-4.859,0.135],[0,0]],"v":[[15.922,9],[4.922,68],[44.922,47.894],[54.922,21.894],[57.922,15.894],[44.922,9.894],[27.922,7.894],[15.922,9]],"c":true}],"e":[{"i":[[0,0],[0,0],[-13.773,19.255],[0,0],[0,0],[5.234,1.287],[4.86,-0.134],[2.5,0]],"o":[[3,28.409],[0,0],[7.5,-10.485],[0,0],[0,0],[-5.234,-1.286],[-4.859,0.135],[0,0]],"v":[[15.922,9],[4.922,68],[44.922,47.894],[54.922,21.894],[57.922,15.894],[44.922,9.894],[27.922,7.894],[15.922,9]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":225,"s":[{"i":[[0,0],[0,0],[-13.773,19.255],[0,0],[0,0],[5.234,1.287],[4.86,-0.134],[2.5,0]],"o":[[3,28.409],[0,0],[7.5,-10.485],[0,0],[0,0],[-5.234,-1.286],[-4.859,0.135],[0,0]],"v":[[15.922,9],[4.922,68],[44.922,47.894],[54.922,21.894],[57.922,15.894],[44.922,9.894],[27.922,7.894],[15.922,9]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[16.922,10.894],[9.922,68],[45.922,68],[45.922,68],[53.922,10.894],[35.922,14.894],[35.922,14.894],[16.922,10.894]],"c":true}]},{"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"t":245,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[16.922,10.894],[9.922,68],[45.922,68],[45.922,68],[53.922,10.894],[35.922,14.894],[35.922,14.894],[16.922,10.894]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[16.922,10.894],[9.922,68],[45.922,68],[45.922,68],[53.922,10.894],[35.922,14.894],[35.922,14.894],[16.922,10.894]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":255,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[16.922,10.894],[9.922,68],[45.922,68],[45.922,68],[53.922,10.894],[35.922,14.894],[35.922,14.894],[16.922,10.894]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[16.922,17.917],[9.922,68],[45.922,68],[45.922,68],[51.922,17.917],[35.922,10.894],[35.922,10.894],[16.922,17.917]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":271,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[16.922,17.917],[9.922,68],[45.922,68],[45.922,68],[51.922,17.917],[35.922,10.894],[35.922,10.894],[16.922,17.917]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[16.922,10.894],[9.922,68],[45.922,68],[45.922,68],[53.922,10.894],[35.922,14.894],[35.922,14.894],[16.922,10.894]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":285,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[16.922,10.894],[9.922,68],[45.922,68],[45.922,68],[53.922,10.894],[35.922,14.894],[35.922,14.894],[16.922,10.894]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[16.922,10.894],[9.922,68],[45.922,68],[45.922,68],[53.922,10.894],[35.922,14.894],[35.922,14.894],[16.922,10.894]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":300,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[16.922,10.894],[9.922,68],[45.922,68],[45.922,68],[53.922,10.894],[35.922,14.894],[35.922,14.894],[16.922,10.894]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[9.922,10.894],[18.922,68],[45.922,68],[54.922,68],[48.922,18.894],[48.922,18.894],[9.922,10.894],[9.922,10.894]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":309,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[9.922,10.894],[18.922,68],[45.922,68],[54.922,68],[48.922,18.894],[48.922,18.894],[9.922,10.894],[9.922,10.894]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[9.922,10.894],[18.922,68],[45.922,68],[54.922,68],[48.922,18.894],[48.922,18.894],[9.922,10.894],[9.922,10.894]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":314,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[9.922,10.894],[18.922,68],[45.922,68],[54.922,68],[48.922,18.894],[48.922,18.894],[9.922,10.894],[9.922,10.894]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[14.922,18.894],[8.922,68],[45.922,68],[45.922,68],[54.922,10.894],[54.922,10.894],[14.922,18.894],[14.922,18.894]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0],"y":[0]},"t":323,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[14.922,18.894],[8.922,68],[45.922,68],[45.922,68],[54.922,10.894],[54.922,10.894],[14.922,18.894],[14.922,18.894]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[14.922,18.894],[8.922,68],[45.922,68],[45.922,68],[54.922,10.894],[54.922,10.894],[14.922,18.894],[14.922,18.894]],"c":true}]},{"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"t":328,"s":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[14.922,18.894],[8.922,68],[45.922,68],[45.922,68],[54.922,10.894],[54.922,10.894],[14.922,18.894],[14.922,18.894]],"c":true}],"e":[{"i":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"o":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"v":[[9.922,10.894],[18.922,68],[45.922,68],[54.922,68],[48.922,18.894],[48.922,18.894],[9.922,10.894],[9.922,10.894]],"c":true}]},{"t":337}],"hd":false}},{"ty":"fl","c":{"a":0,"k":[1,1,1,1]},"hd":false,"o":{"a":0,"k":100},"r":1},{"ty":"tr","p":{"a":1,"k":[{"t":75,"s":[29.12,28.2],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[29.261,32.409]},{"t":87,"s":[29.261,32.409],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[29.261,32.409]},{"t":150,"s":[29.261,32.409],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[29.198,28.196]},{"t":164,"s":[29.198,28.196],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[29.198,28.196]},{"t":225,"s":[29.198,28.196],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[29.198,28.196]},{"t":255,"s":[29.198,28.196],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[29.198,32.196]},{"t":271,"s":[29.198,32.196],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[29.198,28.196]},{"t":285,"s":[29.198,28.196]}]},"a":{"a":0,"k":[32.424,37.409]},"s":{"a":1,"k":[{"t":1,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[107,107]},{"t":8,"s":[107,107],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":15,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":23,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[107,107]},{"t":31,"s":[107,107],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":39,"s":[100,100],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[100,100]},{"t":47,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[107,107]},{"t":55,"s":[107,107],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":63,"s":[100,100],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[100,100]},{"t":75,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[80,80]},{"t":87,"s":[80,80],"i":{"x":[0.833],"y":[0.833]},"o":{"x":[0.167],"y":[0.167]},"e":[80,80]},{"t":150,"s":[80,80],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":164,"s":[100,100],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[100,100]},{"t":225,"s":[100,100]}]},"r":{"a":1,"k":[{"t":150,"s":[0],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[0]},{"t":164,"s":[0],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[-20]},{"t":179,"s":[-20],"i":{"x":[0.32],"y":[1]},"o":{"x":[0.23],"y":[1]},"e":[0]},{"t":194,"s":[0]}]},"o":{"a":0,"k":100},"sk":{"a":0,"k":0},"sa":{"a":0,"k":0}}],"nm":"Object","hd":false},{"ty":"tr","p":{"a":0,"k":[32.424,37.409]},"a":{"a":0,"k":[29.12,29.091]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100},"sk":{"a":0,"k":0},"sa":{"a":0,"k":0}}],"nm":"Object","hd":false},{"ty":"gr","it":[{"d":1,"ty":"rc","s":{"a":0,"k":[64,64]},"p":{"a":0,"k":[32,32]},"r":{"a":0,"k":0}},{"ty":"fl","c":{"a":0,"k":[0.976,0.224,0.231,1]},"hd":false,"o":{"a":0,"k":100},"r":1},{"ty":"tr","p":{"a":0,"k":[32,32]},"a":{"a":0,"k":[32,32]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100},"sk":{"a":0,"k":0},"sa":{"a":0,"k":0}}],"nm":"Object","hd":false}],"tt":1}],"markers":[{"tm":0,"cm":"","dr":0},{"tm":75,"cm":"","dr":0},{"tm":90,"cm":"","dr":0},{"tm":150,"cm":"","dr":0},{"tm":220,"cm":"","dr":0},{"tm":225,"cm":"","dr":0},{"tm":263,"cm":"","dr":0},{"tm":300,"cm":"","dr":0},{"tm":315,"cm":"","dr":0},{"tm":375,"cm":"","dr":0}]}, ns='http://www.w3.org/2000/svg', root=data.layers[1].shapes[0];
+ const face=document.getElementById('matchCtaFace'),svg=document.getElementById('matchThieves'),btn=document.getElementById('gooStrip'),hero=document.getElementById('heroCharacter');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k,ease=x=>{x=clamp(x);return x*x*(3-2*x)},scalar=x=>Array.isArray(x)?x[0]:x;
+ function el(tag,parent,attrs={}){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));parent.append(n);return n;}
+ function bez(t,a,b){return 3*(1-t)**2*t*a+3*(1-t)*t*t*b+t*t*t;}
+ function easing(t,o,i){let lo=0,hi=1;const a=scalar(o?.x??.167),b=scalar(i?.x??.833),c=scalar(o?.y??.167),d=scalar(i?.y??.833);for(let z=0;z<13;z++){const m=(lo+hi)/2;if(bez(m,a,b)<t)lo=m;else hi=m;}return bez((lo+hi)/2,c,d);}
+ function interp(a,b,t){if(Array.isArray(a))return a.map((v,i)=>interp(v,b[i],t));if(a&&typeof a==='object')return Object.fromEntries(Object.keys(a).map(k=>[k,interp(a[k],b[k],t)]));return typeof a==='number'?mix(a,b,t):a;}
+ function value(p,f){if(!p.a)return p.k;const k=p.k;if(f<=k[0].t)return k[0].s;for(let i=0;i<k.length-1;i++){const a=k[i],b=k[i+1];if(f<b.t)return interp(a.s,a.e??b.s??a.s,easing(clamp((f-a.t)/(b.t-a.t)),a.o,a.i));}return k.at(-1).s??k.at(-2).e??k.at(-2).s;}
+ function path(shape){const g=Array.isArray(shape)?shape[0]:shape,v=g.v,i=g.i,o=g.o,fmt=p=>p.map(x=>x.toFixed(3)).join(' '),add=(a,b)=>[a[0]+b[0],a[1]+b[1]];let d='M'+fmt(v[0]);for(let n=1;n<v.length+(g.c?1:0);n++){const a=(n-1)%v.length,b=n%v.length;d+=' C'+fmt(add(v[a],o[a]))+' '+fmt(add(v[b],i[b]))+' '+fmt(v[b]);}return d+(g.c?' Z':'');}
+ function build(group,parent,invert,outline=false){const node=el('g',parent),tr=group.it.find(x=>x.ty==='tr'),fill=group.it.find(x=>x.ty==='fl'),children=[];for(const s of [...group.it].reverse()){if(s.ty==='gr')children.push(build(s,node,invert,outline));if(s.ty==='sh'){const white=fill.c.k[0]===1,color=(white!==invert)?'#fff':'#F9393B',p=el('path',node,{fill:color,'fill-rule':fill.r===2?'evenodd':'nonzero'});if(outline&&white){p.setAttribute('stroke','#000');p.setAttribute('stroke-width','2');p.setAttribute('stroke-linejoin','round');p.setAttribute('paint-order','stroke fill');p.setAttribute('vector-effect','non-scaling-stroke');}children.push(f=>p.setAttribute('d',path(value(s.ks,f))));}}
+ return f=>{const p=value(tr.p,f),a=value(tr.a,f),s=value(tr.s,f),r=scalar(value(tr.r,f)),o=scalar(value(tr.o,f));node.setAttribute('transform',`translate(${p[0]} ${p[1]}) rotate(${r}) scale(${s[0]/100} ${s[1]/100}) translate(${-a[0]} ${-a[1]})`);node.setAttribute('opacity',Math.max(0,Math.min(1,o/100)));children.forEach(fn=>fn(f));};}
+ if(hero){const render=build(root,hero,false);render(0);if(!reduce.matches){let start=performance.now(),last=-1;function heroTick(now){if(!document.hidden){const f=Math.floor(((now-start)/1000*data.fr)%data.op);if(f!==last){render(f);last=f;}}requestAnimationFrame(heroTick);}requestAnimationFrame(heroTick);}}
+ if(!face||!svg||!btn||reduce.matches)return;
+ const hoverCap=matchMedia('(hover:hover) and (pointer:fine)');
+ const hovering=()=>btn.classList.contains('match-hovering')||btn.matches(':focus-visible');
+ btn.addEventListener('pointerenter',e=>{if(hoverCap.matches&&e.pointerType!=='touch')btn.classList.add('match-hovering');});
+ btn.addEventListener('pointerleave',()=>btn.classList.remove('match-hovering'));
+ btn.addEventListener('pointercancel',()=>btn.classList.remove('match-hovering'));
+ btn.addEventListener('click',()=>btn.classList.remove('match-hovering'));
+ let timer,raf,active=false;
+ function clean(){cancelAnimationFrame(raf);svg.replaceChildren();active=false;}
+ function schedule(ms=3200+Math.random()*2200){clearTimeout(timer);timer=setTimeout(play,ms);}
+ function play(){if(active||hovering()||document.hidden||btn.classList.contains('reveal-hidden')||document.getElementById('quizPanel')?.classList.contains('open'))return schedule(1800);
+  const box=face.getBoundingClientRect(),W=box.width,H=box.height;if(!W||!H)return schedule(2500);active=true;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const actor=el('g',svg),clipSvg=el('svg',actor,{x:-32,y:0,width:64,height:64,viewBox:'0 0 64 64',overflow:'hidden'}),draw=build(root,clipSvg,true,false);
+  const scale=.68,offL=-34,offR=W+34,yBase=H-64*scale+1;
+  function pose(x,dir,f,bob=0,drop=0){actor.setAttribute('transform',`translate(${x} ${yBase+bob+drop}) scale(${dir===1?-scale:scale} ${scale})`);draw(f);}
+  const timeline=[]; let total=0; function seg(d,fn){timeline.push({start:total,end:total+d,fn});total+=d;}
+  const leftStop=25,rightStop=W-25,dropMode=Math.random()<.45;
+  function run(from,to,dur,dir){seg(dur,(u,t)=>{const x=mix(from,to,ease(u)),stride=Math.sin(Math.PI*u),bob=-Math.abs(Math.sin(t*10.5))*.7*stride;pose(x,dir,309,bob);});}
+  function think(x,dir){seg(.42,u=>pose(x,dir,mix(309,285,ease(u))));seg(.32,()=>pose(x,dir,285));seg(.48,u=>pose(x,-dir,mix(285,309,ease(u))));}
+  run(offL,rightStop,2.1,1);think(rightStop,1);run(rightStop,leftStop,1.9,-1);think(leftStop,-1);run(leftStop,rightStop,2.0,1);
+  if(dropMode){seg(.35,(u)=>pose(rightStop,1,309,0,mix(0,8,ease(u))));seg(.55,(u)=>pose(rightStop,1,309,0,mix(8,90,ease(u))));}
+  else run(rightStop,offR,1.0,1);
+  let elapsed=0,previous=performance.now(),idx=0; function tick(now){const delta=Math.min(100,Math.max(0,now-previous));previous=now;if(hovering()){raf=requestAnimationFrame(tick);return;}elapsed+=delta;const t=elapsed/1000;while(idx<timeline.length&&t>=timeline[idx].end){timeline[idx].fn(1,timeline[idx].end);idx++;}if(idx===timeline.length){clean();schedule();return;}const e=timeline[idx];e.fn(clamp((t-e.start)/(e.end-e.start)),t);raf=requestAnimationFrame(tick);}raf=requestAnimationFrame(tick);
+ }
+ btn.addEventListener('click',()=>{clean();schedule(4500);});window.addEventListener('resize',()=>{if(active){clean();schedule(1200);}});document.addEventListener('visibilitychange',()=>{if(document.hidden){clean();clearTimeout(timer);}else schedule(1500);});
+ schedule(1800);
 })();
 
 // === QUIZ-PANEL: логика панели, ролей, колеса и результата ===
@@ -4037,7 +4084,7 @@ switchTab('websites');
   var formStatus = document.getElementById('quizFormStatus');
   var sendButton = contactForm.querySelector('button[type="submit"]');
   var doneSub = document.getElementById('quizDoneSub');
-  var MATCH_MIN = 85;
+  var MATCH_MIN = 80;
   var MATCH_API = window.EXP_MATCH_API || 'https://designer-proxy.12deman58.workers.dev/match';
   var sending = false, submitRun = 0, sendController = null;
 
@@ -4049,7 +4096,21 @@ switchTab('websites');
   var target = 0;
   var raf = null;
   var role = -1;              // выбранная роль
-  var picked = [];            // индексы выбранных вариантов по каждому шагу
+  var picked = [];
+  var answerOrders = [];
+  function shuffleAnswers() {
+    answerOrders = [ROLES].concat(QUESTIONS.map(function(q){return q.options;})).map(function(opts){
+      var order = opts.map(function(_,i){return i;});
+      for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+      return order;
+    });
+    // Avoid a session in which blindly choosing the first item passes.
+    var firstScore=function(){return answerOrders.reduce(function(sum,order,step){return sum+(step===0?ROLES:QUESTIONS[step-1].options)[order[0]].score;},0);};
+    if(Math.round(firstScore()/answerOrders.length)>=MATCH_MIN){
+      var steps=answerOrders.map(function(order,step){var opts=step===0?ROLES:QUESTIONS[step-1].options;var min=order.reduce(function(a,b){return opts[a].score<=opts[b].score?a:b;});return {step:step,min:min,gain:opts[order[0]].score-opts[min].score};}).sort(function(a,b){return b.gain-a.gain;});
+      for(var k=0;k<steps.length && Math.round(firstScore()/answerOrders.length)>=MATCH_MIN;k++){var x=steps[k],order=answerOrders[x.step],at=order.indexOf(x.min);var t=order[0];order[0]=order[at];order[at]=t;}
+    }
+  }            // индексы выбранных вариантов по каждому шагу
   var who = '';               // имя и компания
 
   function resetContact(){
@@ -4069,7 +4130,7 @@ switchTab('websites');
   function open() {
     panel.classList.add('open');
     overlay.classList.add('open');
-    panel.setAttribute('aria-hidden', 'false');
+    panel.setAttribute('aria-hidden', 'false'); panel.inert=false; document.body.classList.add('match-modal-open');
     stopMotion(); picking=false; lastPct=0; pctEl._reelRun=(pctEl._reelRun||0)+1; pctEl.classList.remove('is-rolling'); pctEl.textContent='0%';
     showScreen('intro');
     qi = 0; picked = []; role = -1; who = '';
@@ -4078,12 +4139,13 @@ switchTab('websites');
     contactForm.hidden = false; sentEl.hidden = true;
   }
   function close() {
+    if(!panel.classList.contains('open'))return;
     resetContact();
     stopMotion(); clearTimeout(pickTimer); clearTimeout(idle); picking = false; dragY=null; dragging=false;
     if (raf) cancelAnimationFrame(raf); raf = null;
     panel.classList.remove('open');
     overlay.classList.remove('open');
-    panel.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('aria-hidden', 'true'); panel.inert=true; document.body.classList.remove('match-modal-open');
   }
 
   document.getElementById('gooStrip').addEventListener('click', open);
@@ -4092,6 +4154,7 @@ switchTab('websites');
   if (ctaBtn) ctaBtn.addEventListener('click', open);
   overlay.addEventListener('click', close);
   document.getElementById('quizClose').addEventListener('click', close);
+  document.getElementById('quizPanelClose').addEventListener('click',close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   var reduceQuiz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var epoch = 0, morph = null, anims = [], lastPct = 0;
@@ -4104,13 +4167,14 @@ switchTab('websites');
   var startButton = document.getElementById('quizStart');
   startButton.addEventListener('click', async function () {
     if(picking) return;
-    var run=++epoch; picking=true; qi=0; picked=[];
+    var run=++epoch; picking=true; qi=0; picked=[]; shuffleAnswers();
     var from=startButton.getBoundingClientRect();
     buildRoles(); showScreen('quiz'); layout();
     var first=items[0], to=first.getBoundingClientRect();
     items.forEach(function(el){el.style.visibility='hidden';});
     morph=document.createElement('div'); morph.className='quiz-morph';
-    morph.innerHTML=startButton.innerHTML+'<span>HR / рекрутер</span>';
+    morph.innerHTML=startButton.innerHTML+'<span></span>';
+    morph.querySelector('span').textContent=first.querySelector('.quiz-item-pill').textContent;
     document.body.appendChild(morph);
     var m=morph, icon=m.querySelector('svg'), label=m.querySelector('span');
     Object.assign(m.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px',background:'rgba(255,255,255,.12)'});
@@ -4148,11 +4212,12 @@ switchTab('websites');
     qEl.textContent = q.q;
     list.classList.remove('is-picking');
     list.innerHTML = '';
-    items = q.options.map(function (opt, i) {
+    items = answerOrders[qi].map(function (originalIndex, i) {
+      var opt=q.options[originalIndex];
       var el = document.createElement('div');
       el.className = 'quiz-item';
       el.innerHTML = '<span class="quiz-item-pill"></span>';
-      el.querySelector('.quiz-item-pill').textContent = qi === 0 ? ["HR / рекрутер", "Дизайн-лид / арт-директор", "Фаундер / руководитель", "Просто смотрю"][i] : SHORT[qi - 1][i];
+      el.querySelector('.quiz-item-pill').textContent = qi === 0 ? ["HR / рекрутер", "Дизайн-лид / арт-директор", "Фаундер / руководитель", "Просто смотрю"][originalIndex] : SHORT[qi - 1][originalIndex];
       el.setAttribute('aria-label', opt.t);
       el.setAttribute('role', 'button');
       el.tabIndex = 0;
@@ -4282,6 +4347,7 @@ switchTab('websites');
       for(var j=0;j<=count;j++){var digit=document.createElement('span');digit.className='t-reel-digit';digit.textContent=(start+j)%10;strip.appendChild(digit);}
       col.appendChild(strip);el.appendChild(col);
       rolls.push(motion(strip,[{transform:'translateY(0)',filter:'blur(0px)'},{transform:'translateY(-'+(count*.78)+'em)',filter:'blur(1.6px)',offset:.42},{transform:'translateY(-'+count+'em)',filter:'blur(0px)'}],{duration:1400,delay:i*90,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'}));
+      rolls.push(motion(col,[{'--quiz-reel-clear':'0',offset:0},{'--quiz-reel-clear':'0',offset:.50,easing:'ease-in-out'},{'--quiz-reel-clear':'1',offset:1}],{duration:1400,delay:i*90,easing:'linear',fill:'both'}));
     });el.append('%');
     Promise.all(rolls).then(function(){if(el._reelRun!==reelRun)return;el.textContent=to+'%';el.classList.remove('is-rolling');});
   }
@@ -4300,7 +4366,8 @@ switchTab('websites');
     active=i;spinTo(centerOffset(i,itemHeight()));list.classList.add('is-picking','is-transitioning');
     await motion(items[i].firstElementChild,[{background:'rgba(255,255,255,.12)'},{background:'rgba(255,255,255,.32)'},{background:'rgba(255,255,255,.20)'}],{duration:350,easing:'ease-in-out'});
     if(run!==epoch)return;
-    picked.push(i);if(qi===0)role=i;
+    var originalIndex=answerOrders[qi][i];
+    picked.push(originalIndex);if(qi===0)role=originalIndex;
     var outgoing=items.slice();
     await Promise.all([motion(qEl,[{opacity:1,filter:'blur(0px)'},{opacity:0,filter:'blur(16px)'}],{duration:340,fill:'forwards',easing:'ease-in'}),...outgoing.map(function(el,j){return motion(el,[{translate:'0 0',opacity:el.style.opacity},{translate:'-'+(panel.clientWidth+32)+'px 0',opacity:el.style.opacity}],{duration:430,delay:j*35,easing:'cubic-bezier(.55,0,.8,.4)',fill:'forwards'});})]);
     if(run!==epoch)return;
@@ -4324,7 +4391,7 @@ switchTab('websites');
   }
 
   function matchPhrase(p) {
-    if (p >= 85) return 'Кажется, мы сработаемся без валерьянки.';
+    if (p >= MATCH_MIN) return 'Кажется, мы сработаемся без валерьянки.';
     if (p >= 70) return 'Выглядит многообещающе — обсудим детали?';
     if (p >= 50) return 'Мэтч есть, но разминка понадобится.';
     return 'Ну, попробовать всегда можно.';
@@ -4365,8 +4432,198 @@ switchTab('websites');
     }
   });
 })();
+
+(function(){
+  var panel=document.getElementById('quizPanel');
+  function syncReveal(){
+    var projects=document.querySelector('.projects-section-mock'), morph=document.getElementById('expMorph');
+    var projectsVisible=projects && projects.getBoundingClientRect().top<=window.innerHeight*.68;
+    var heroCta=document.querySelector('.hero-container .cta-button');
+    var heroCtaGone=!heroCta || heroCta.getBoundingClientRect().bottom<=0;
+    var darkScene=false;
+    if(morph){var mr=morph.getBoundingClientRect(), range=Math.max(1,mr.height-innerHeight);darkScene=mr.top<=-range*.21 && mr.bottom>innerHeight*.45;}
+    var blackBlock=document.querySelector('.exp-duo');
+    if(blackBlock){var br=blackBlock.getBoundingClientRect();darkScene=darkScene||(br.top<innerHeight*.65&&br.bottom>innerHeight*.4);}
+    const matchButton=document.getElementById('gooStrip');
+    const sceneStick=document.getElementById('mmStick');
+    const sceneRect=sceneStick?.getBoundingClientRect();
+    // Sample the fixed resting position, never the translated exit position.
+    const buttonBottom=window.innerHeight-parseFloat(getComputedStyle(matchButton).bottom || '20');
+    const buttonRect={top:buttonBottom-matchButton.offsetHeight,bottom:buttonBottom};
+    const sceneUnderButton=!!(sceneRect&&sceneRect.top<=buttonRect.top&&sceneRect.bottom>=buttonRect.bottom&&sceneStick.style.background.startsWith('rgb('));
+    if(sceneUnderButton){const gray=Number(sceneStick.style.background.match(/rgb\(\s*(\d+)/)?.[1]??255);matchButton.style.setProperty('--match-scene-gray',String(gray));}
+    matchButton.classList.toggle('match-scene-fade',sceneUnderButton);
+    const hideMatchButton=!heroCtaGone||!projectsVisible||darkScene||panel.classList.contains('open');
+    // On dark sections fade the entire button in place: no white glass travelling down.
+    const wasHidden=matchButton.classList.contains('reveal-hidden');
+    const wasFading=matchButton.classList.contains('match-fade-in-place');
+    const fadeExit=darkScene||panel.classList.contains('open');
+    if(hideMatchButton){
+      // Preserve the exit mode while hidden, even if the underlying scene changes.
+      if(!wasHidden)matchButton.classList.toggle('match-fade-in-place',fadeExit);
+      matchButton.classList.add('reveal-hidden');
+    }else{
+      if(wasHidden&&wasFading){
+        // Reposition invisibly below the screen BEFORE starting the normal entrance.
+        matchButton.style.transition='none';
+        matchButton.classList.remove('match-fade-in-place');
+        void matchButton.getBoundingClientRect();
+        matchButton.style.removeProperty('transition');
+        void getComputedStyle(matchButton).transform;
+      }else matchButton.classList.remove('match-fade-in-place');
+      matchButton.classList.remove('reveal-hidden');
+    }
+    if(hideMatchButton)matchButton.classList.remove('match-hovering');
+    matchButton.inert=hideMatchButton;
+  }
+  var revealFrame=0;
+  function queueReveal(){if(!revealFrame)revealFrame=requestAnimationFrame(function(){revealFrame=0;syncReveal();});}
+  window.addEventListener('scroll',queueReveal,{passive:true});window.addEventListener('resize',queueReveal);syncReveal();
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',queueReveal);
+
+  new MutationObserver(queueReveal).observe(panel,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 
 
+<script>
+/* Center the visible glyph bounds, not just the font's line box. */
+(function(){
+ const button=document.getElementById('gooStrip'); if(!button)return;
+ const ctx=document.createElement('canvas').getContext('2d'); if(!ctx)return;
+ function center(){
+  for(const [sample,size,variable] of [['ПРОВЕРИМ МЭТЧ?',48,'--match-text-optical-y'],['GO',64,'--match-go-optical-y']]){
+   ctx.font=`400 ${size}px "ONY Track Moscow"`;
+   const m=ctx.measureText(sample);
+   const y=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent-m.fontBoundingBoxAscent+m.fontBoundingBoxDescent)/2;
+   if(Number.isFinite(y))button.style.setProperty(variable,`${y.toFixed(2)}px`);
+  }
+ }
+ center(); if(document.fonts){document.fonts.ready.then(center);document.fonts.addEventListener?.('loadingdone',center);}
+})();
+</script>
 </body>
+<!--
+MIT License
+
+Copyright (c) 2026 The Flipbook Foundry Project Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The fonts in each family package (packages/<family>/fonts/, published as
+@flipbook-foundry/<family>) are licensed separately under the SIL Open Font
+License 1.1. See packages/<family>/OFL.txt.
+
+
+Copyright 2026 The Flipbook Foundry Project Authors (https://github.com/arbourtrary/flipbook-foundry)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
 </html>
